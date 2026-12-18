@@ -1,7 +1,7 @@
 /*
  * Global Gaming Hub — carrousels du site (vanilla, sans dépendance).
  * Défilement natif (scroll-snap) : sans JavaScript, le visiteur peut déjà faire défiler les diapositives.
- * Ce script ajoute : boutons précédent/suivant, points (ou onglets nommés si [data-tabs]), flèches du clavier,
+ * Ce script ajoute : boutons précédent/suivant, points (libellé accessible = nom de la diapositive via data-tab), flèches du clavier,
  * annonces polies, et — seulement pour [data-autoplay] — défilement automatique mis en pause au survol, au focus
  * et quand l'onglet est masqué. Aucun défilement automatique si l'utilisateur préfère réduire les animations.
  */
@@ -9,7 +9,7 @@
   "use strict";
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var DELAY = 5000;
+  var DEFAULT_DELAY = 5000;
 
   function setup(root) {
     var viewport = root.querySelector("[data-carousel-viewport]");
@@ -21,8 +21,9 @@
     if (!viewport || !dotsBox || !prev || !next || slides.length < 2) return;
 
     var auto = root.hasAttribute("data-autoplay") && !reduce;
-    var tabs = root.hasAttribute("data-tabs");
     var labelOf = root.getAttribute("data-label-slide") || "of";
+    var DELAY = parseInt(root.getAttribute("data-delay"), 10) || DEFAULT_DELAY;
+    var labelSep = root.getAttribute("data-label-sep") || " ";
     var labelGoto = root.getAttribute("data-label-goto") || "Show";
 
     var index = 0;
@@ -34,13 +35,9 @@
     var dots = slides.map(function (s, i) {
       var b = document.createElement("button");
       b.type = "button";
-      if (tabs) {
-        b.className = "carousel-tab";
-        b.textContent = s.getAttribute("data-tab") || String(i + 1);
-      } else {
-        b.className = "carousel-dot";
-        b.setAttribute("aria-label", labelGoto + " " + (i + 1) + " " + labelOf + " " + slides.length);
-      }
+      b.className = "carousel-dot";
+      var name = s.getAttribute("data-tab");
+      b.setAttribute("aria-label", name ? labelGoto + " " + (i + 1) + labelSep + name : labelGoto + " " + (i + 1) + " " + labelOf + " " + slides.length);
       b.addEventListener("click", function () { goTo(i, true); });
       dotsBox.appendChild(b);
       return b;
