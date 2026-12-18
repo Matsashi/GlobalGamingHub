@@ -1,57 +1,10 @@
 /* Global Gaming Hub — feuille de style du site.
-   Charte reprise de l'application (src/UGT.Desktop/Styles/Theme.axaml) : fond quasi noir neutre,
+   Charte reprise de l'application (src/GGH.Desktop/Styles/Theme.axaml) : fond quasi noir neutre,
    un seul accent bleu, Segoe UI, coins de 6 px, séparateurs fins, pas d'ombres.
-   Aucune police distante : pile de polices système. Thème sombre/clair selon le système. */
+   Aucune police distante : pile de polices système. Thème sombre uniquement (le logiciel et le site
+   ne sont pas conçus pour un thème clair). */
 
 :root {
-  --bg: #f3f4f7;
-  --bg-alt: #e8eaef;
-  --surface: #ffffff;
-  --surface-2: #e6e8ee;
-  --border: #d9dce3;
-  --text: #17181c;
-  --muted: #565a66;
-  --faint: #828693;
-  --link: #1f6fd6;
-  --accent: #1f6fd6;
-  --cta-bg: #1f6fd6;
-  --cta-hover: #2c80ea;
-  --cta-text: #ffffff;
-  --warn: #b7860f;
-  --todo-bg: #dce9fa;
-  --todo-text: #17181c;
-
-  --radius: 6px;
-  --maxw: 1080px;
-  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Inter, "Noto Sans", Cantarell, Ubuntu, "DejaVu Sans", sans-serif;
-  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Inter, "Noto Sans", Cantarell, Ubuntu, "DejaVu Sans", sans-serif;
-  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #121214;
-    --bg-alt: #0c0c0e;
-    --surface: #1b1b1f;
-    --surface-2: #25252a;
-    --border: #2a2a30;
-    --text: #f4f4f6;
-    --muted: #a3a3ad;
-    --faint: #6e6e78;
-    --link: #3d8ef0;
-    --accent: #3d8ef0;
-    /* Boutons : bleu de l'app en thème clair, pour un texte blanc conforme WCAG AA */
-    --cta-bg: #1f6fd6;
-    --cta-hover: #2c80ea;
-    --cta-text: #ffffff;
-    --warn: #e2b54c;
-    --todo-bg: #1e2f45;
-    --todo-text: #f4f4f6;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
   --bg: #121214;
   --bg-alt: #0c0c0e;
   --surface: #1b1b1f;
@@ -62,16 +15,21 @@
   --faint: #6e6e78;
   --link: #3d8ef0;
   --accent: #3d8ef0;
-  /* Boutons : bleu de l'app en thème clair, pour un texte blanc conforme WCAG AA */
+  /* Boutons : bleu de l'app, pour un texte blanc conforme WCAG AA */
   --cta-bg: #1f6fd6;
   --cta-hover: #2c80ea;
   --cta-text: #ffffff;
   --warn: #e2b54c;
   --todo-bg: #1e2f45;
   --todo-text: #f4f4f6;
+
+  --radius: 6px;
+  --maxw: 1080px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Inter, "Noto Sans", Cantarell, Ubuntu, "DejaVu Sans", sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Inter, "Noto Sans", Cantarell, Ubuntu, "DejaVu Sans", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
   color-scheme: dark;
 }
-:root[data-theme="light"] { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -197,15 +155,57 @@ thead th { font-size: 0.8rem; font-weight: 600; color: var(--muted); border-bott
 tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
 tbody th { font-weight: 600; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; padding: 0; margin: 0.6rem 0 0; list-style: none; color: var(--muted); font-size: 0.95rem; }
 
-/* Captures : nues, sans cadre ni ombre ---------------------------------------------------------- */
-.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; }
-@media (max-width: 720px) { .gallery { grid-template-columns: 1fr; } }
-.gallery figure { margin: 0; }
-.gallery a { display: block; }
-.gallery img { border-radius: 4px; }
-.gallery figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+/* Fonctionnalités : une rangée par fonctionnalité, texte et capture recadrée, séparées par un filet -- */
+.features { display: block; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); align-items: center; border-top: 1px solid var(--border); padding-block: clamp(1.5rem, 3vw, 2.2rem); }
+.feature:last-child { border-bottom: 1px solid var(--border); }
+.feature h3 { font-size: 1.2rem; }
+.feature p { margin: 0; color: var(--muted); }
+.feature-media { margin: 0; display: grid; gap: 1rem; }
+.feature-media img { border-radius: 4px; width: 100%; }
+.feature:nth-child(even) .feature-media { order: -1; }
+.feature-text { grid-template-columns: minmax(0, 40rem); }
+@media (max-width: 860px) {
+  .feature { grid-template-columns: 1fr; }
+  .feature:nth-child(even) .feature-media { order: 0; }
+}
+
+/* Logos des plateformes : monochromes, sans texte (nom en alt/title) --------------------------------- */
+.logo-title { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin: 2rem 0 0.9rem; font-family: var(--font); letter-spacing: 0.02em; }
+.logo-title:first-of-type { margin-top: 0; }
+.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem 2.4rem; list-style: none; padding: 0; margin: 0; }
+.logos li { display: flex; align-items: center; min-height: 40px; }
+.logos img { width: 36px; height: 36px; opacity: 0.85; }
+.logos img:hover { opacity: 1; }
+.logos .logo-name { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+
+/* Carrousel (accueil) : défilement natif, boutons, points, pause --------------------------------- */
+.carousel-viewport { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 4px; }
+.carousel-viewport::-webkit-scrollbar { display: none; }
+.carousel-slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; list-style: none; }
+.carousel-slide img { width: 100%; }
+.carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.7rem; }
+.carousel-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; }
+.carousel-btn:hover { border-color: var(--accent); }
+.carousel-btn svg { width: 18px; height: 18px; }
+.carousel-btn[hidden], .carousel-btn svg[hidden] { display: none; }
+.carousel-dots { display: flex; align-items: center; gap: 0.1rem; flex: 1; justify-content: center; }
+.carousel-dot { width: 24px; height: 24px; padding: 0; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.carousel-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
+.carousel-dot[aria-current="true"]::before { background: var(--accent); }
+.carousel-dot:hover::before { background: var(--muted); }
+.carousel-end { display: flex; gap: 0.4rem; }
+
+/* Captures de l'application mobile : côte à côte, même hauteur, défilement horizontal si étroit ---- */
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; }
+.phones figure { margin: 0; }
+.phones img { width: 100%; height: auto; border-radius: 10px; }
+.phones figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
+@media (max-width: 760px) {
+  .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding-bottom: 0.5rem; }
+  .phones figure { flex: 0 0 62%; scroll-snap-align: start; }
+}
 
 /* Téléchargements : colonnes de texte sous filet ------------------------------------------------ */
 .dl-grid { display: grid; gap: 2rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

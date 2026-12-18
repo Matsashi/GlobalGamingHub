@@ -17,12 +17,10 @@
   <meta property="og:image" content="https://matsashi.github.io/GlobalGamingHub/assets/img/screenshots/accueil.jpg">
   <meta property="og:image:alt" content="Écran d'accueil de Global Gaming Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#121214">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon.png">
-  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -42,7 +40,6 @@
       </ul>
     </nav>
     <div class="header-tools" role="group" aria-label="Affichage">
-      <button type="button" class="switch" role="switch" aria-checked="false" data-theme-switch aria-label="Mode sombre"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">Sombre</span></button>
       <button type="button" class="switch" role="switch" aria-checked="false" data-lang-switch data-lang-url="en/index.html" aria-label="English version (switch to English)"><span class="switch-opt" aria-hidden="true">FR</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">EN</span></button>
       <a class="nav-cta" href="telechargement.html">Télécharger</a>
     </div>
@@ -85,7 +82,7 @@
 
   <h2 id="site">2. Le site web</h2>
   <h3>Aucun cookie, aucun traceur</h3>
-  <p>Ce site est composé de pages statiques. Il ne dépose <strong>aucun cookie</strong>, ne mémorise que votre choix de thème clair/sombre dans le stockage local de votre navigateur (une préférence d'affichage qui reste sur votre appareil, n'est jamais transmise et s'efface avec les données du site), n'utilise aucun outil de mesure d'audience, aucun bouton de réseau social, aucune police, bibliothèque ou ressource chargée depuis un service tiers. Il n'interroge aucune API externe. Le petit script de la page de téléchargement détecte votre système d'exploitation <strong>dans votre navigateur uniquement</strong>, pour proposer le bon fichier : cette information n'est ni enregistrée ni transmise.</p>
+  <p>Ce site est composé de pages statiques. Il ne dépose <strong>aucun cookie</strong>, n'écrit aucune donnée dans le stockage local de votre navigateur (ni cookie, ni localStorage, ni sessionStorage), n'utilise aucun outil de mesure d'audience, aucun bouton de réseau social, aucune police, bibliothèque ou ressource chargée depuis un service tiers. Il n'interroge aucune API externe. Le petit script de la page de téléchargement détecte votre système d'exploitation <strong>dans votre navigateur uniquement</strong>, pour proposer le bon fichier : cette information n'est ni enregistrée ni transmise.</p>
   <p>C'est pourquoi aucun bandeau de consentement n'est affiché : l'article 82 de la loi Informatique et Libertés n'impose de recueillir un consentement que pour les cookies et traceurs non strictement nécessaires, et ce site n'en utilise aucun.</p>
   <h3>Hébergement</h3>
   <p>Le site est hébergé par GitHub, Inc. (GitHub Pages). Comme tout serveur web, celui de GitHub reçoit l'adresse IP de votre appareil et les informations techniques de chaque requête (navigateur, page demandée, date). GitHub indique conserver ces journaux pour assurer la sécurité et le bon fonctionnement du service ; l'éditeur n'y a pas accès. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.</p>
@@ -102,7 +99,7 @@
     <li>clés et accès des comptes liés, <strong>chiffrés</strong> sur le PC (DPAPI sous Windows ; AES-GCM avec une clé lisible par votre seul compte sous Linux), jamais exportés ni envoyés au téléphone ;</li>
     <li>si vous activez le résumé des sauvegardes : différences relevées dans les fichiers de sauvegarde de vos jeux entre le début et la fin d'une session.</li>
   </ul>
-  <p>Emplacement : <code>%LOCALAPPDATA%\UniversalGamingTracker</code> sous Windows, <code>~/.local/share/UniversalGamingTracker</code> sous Linux, stockage privé de l'application sur mobile. Pour surveiller vos parties, GGH observe localement les processus en cours d'exécution ; cette observation ne quitte pas votre PC.</p>
+  <p>Emplacement : <code>%LOCALAPPDATA%\GlobalGamingHub</code> sous Windows, <code>~/.local/share/GlobalGamingHub</code> sous Linux, stockage privé de l'application sur mobile. Lors du passage d'UGT à GGH, les données sont recopiées localement depuis l'ancien dossier (<code>UniversalGamingTracker</code>), qui reste sur votre appareil 30 jours comme sauvegarde avant d'être supprimé automatiquement ; rien n'est envoyé à l'éditeur. Pour surveiller vos parties, GGH observe localement les processus en cours d'exécution ; cette observation ne quitte pas votre PC.</p>
   <p>L'éditeur <strong>n'a aucun accès</strong> à ces données : il n'existe ni télémétrie, ni rapport d'erreur automatique, ni statistique d'utilisation. Vous les contrôlez entièrement depuis <em>Paramètres › Données</em> : sauvegarde, restauration, export complet (JSON, CSV) et suppression de toutes les données du PC. À la désinstallation, elles sont conservées sauf si vous choisissez de les supprimer (Linux : <code>sh uninstall.sh --purge</code>).</p>
 
   <h2 id="relais">4. Les services en ligne opérés par l'éditeur</h2>

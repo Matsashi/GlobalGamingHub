@@ -17,12 +17,10 @@
   <meta property="og:image" content="https://matsashi.github.io/GlobalGamingHub/assets/img/screenshots/accueil.jpg">
   <meta property="og:image:alt" content="Écran d'accueil de Global Gaming Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#121214">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon.png">
-  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -42,7 +40,6 @@
       </ul>
     </nav>
     <div class="header-tools" role="group" aria-label="Affichage">
-      <button type="button" class="switch" role="switch" aria-checked="false" data-theme-switch aria-label="Mode sombre"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">Sombre</span></button>
       <button type="button" class="switch" role="switch" aria-checked="false" data-lang-switch data-lang-url="en/index.html" aria-label="English version (switch to English)"><span class="switch-opt" aria-hidden="true">FR</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">EN</span></button>
       <a class="nav-cta" href="telechargement.html" aria-current="page">Télécharger</a>
     </div>
@@ -68,12 +65,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
           Installateur (.exe)
         </a>
-        <span class="file">UGT-Setup-<span data-version>1.0.0.10</span>.exe</span>
+        <span class="file" data-file="setup">UGT-Setup-1.0.0.10.exe</span>
         <a class="btn btn-secondary" data-dl="portable" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Version portable (.zip)</a>
         <ul>
           <li>Windows 64 bits (x64), conçu pour Windows 11.</li>
           <li>Installateur : pour l'utilisateur courant, sans droits administrateur.</li>
-          <li>Portable : décompresser, puis lancer <code>UGT.exe</code>.</li>
+          <li>Portable : décompresser, puis lancer <code data-name="exe">UGT.exe</code>.</li>
         </ul>
       </article>
 
@@ -81,12 +78,12 @@
         <h3>Linux</h3>
         <a class="btn btn-primary" data-dl="linux" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
-          Archive (.tar.gz)
+          Archive (<span data-name="linuxExt">.tar.gz</span>)
         </a>
-        <span class="file">UGT-<span data-version>1.0.0.10</span>-linux-x64.tar.gz</span>
+        <span class="file" data-file="linux">UGT-1.0.0.10-linux-x64.tar.gz</span>
         <ul>
           <li>Linux 64 bits (x64) avec un bureau graphique (X11, ou Wayland via XWayland).</li>
-          <li>Décompresser, puis <code>sh install.sh</code> : commande <code>ugt</code> et entrée dans le menu des applications.</li>
+          <li>Décompresser, puis <code>sh install.sh</code> : commande <code data-name="cmd">ugt</code> et entrée dans le menu des applications.</li>
         </ul>
       </article>
 
@@ -96,7 +93,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
           Application (.apk)
         </a>
-        <span class="file">UGT-<span data-version>1.0.0.10</span>-android.apk</span>
+        <span class="file" data-file="android">UGT-1.0.0.10-android.apk</span>
         <ul>
           <li>Android 8.0 ou plus récent, téléphone ou tablette.</li>
           <li>Autorisez l'installation d'applications depuis votre navigateur lorsque le téléphone le demande.</li>
@@ -110,7 +107,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
           Fichier .ipa (non signé)
         </a>
-        <span class="file">UGT-<span data-version>1.0.0.10</span>-ios.ipa</span>
+        <span class="file" data-file="ios">UGT-1.0.0.10-ios.ipa</span>
         <ul>
           <li>iOS / iPadOS 15 ou plus récent.</li>
           <li>À installer soi-même : <a href="#ios">voir la marche à suivre</a>.</li>
@@ -119,7 +116,7 @@
     </div>
 
     <div class="callout">
-      <p>Tout ce dont GGH a besoin (.NET, interface, base de données) est inclus : rien d'autre à installer. Vous utilisiez <em>Universal Gaming Tracker</em> (UGT) ? Installez GGH par-dessus : vos données sont conservées.</p>
+      <p>Tout ce dont GGH a besoin (.NET, interface, base de données) est inclus : rien d'autre à installer. Vous utilisiez <em>Universal Gaming Tracker</em> (UGT) ? Installez GGH par-dessus, ou laissez la mise à jour automatique faire : GGH reprend vos données, vos réglages, vos raccourcis et le démarrage automatique. L'ancien dossier de données est gardé 30 jours en sauvegarde.</p>
     </div>
   </div>
 </section>
@@ -135,7 +132,7 @@
     </ul>
 
     <h2 id="smartscreen">Avertissement « Windows a protégé votre ordinateur »</h2>
-    <p>GGH n'est pas signé par un certificat de signature de code Windows. Au premier lancement de l'installateur ou de <code>UGT.exe</code>, Microsoft Defender SmartScreen peut afficher « Windows a protégé votre ordinateur ». Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+    <p>GGH n'est pas signé par un certificat de signature de code Windows. Au premier lancement de l'installateur ou de <code data-name="exe">UGT.exe</code>, Microsoft Defender SmartScreen peut afficher « Windows a protégé votre ordinateur ». Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
     <div class="callout warn">
       <p>Ne téléchargez GGH que depuis ce site ou depuis la <a href="https://github.com/Matsashi/UniversalGamingTracker/releases" rel="noopener">page officielle des releases sur GitHub</a>. Un fichier obtenu ailleurs peut avoir été modifié.</p>
     </div>

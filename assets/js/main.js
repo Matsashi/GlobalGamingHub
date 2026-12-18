@@ -3,7 +3,7 @@
  * - remplit les champs [data-cfg] à partir de config.js ;
  * - construit les liens de téléchargement directs pour la version de config.js ;
  * - adapte le bouton principal au système du visiteur (détection locale, rien n'est envoyé) ;
- * - gère les interrupteurs de thème et de langue de l'en-tête.
+ * - gère l'interrupteur de langue de l'en-tête (le site n'a qu'un thème sombre et n'écrit rien dans le stockage local).
  * Sans JavaScript, le site reste utilisable : les liens pointent vers la page des releases.
  */
 (function () {
@@ -35,14 +35,29 @@
   /* 2. Liens de téléchargement --------------------------------------------------------------- */
   var version = cfg.version;
   var repo = cfg.repo || "Matsashi/UniversalGamingTracker";
+  // Préfixe des fichiers de la release (config.js › filePrefix). Les archives UGT et GGH n'ont pas les mêmes suffixes
+  // (voir docs/Renommage-UGT-GGH.md) : les archives GGH ne doivent pas être prises par les anciennes versions.
+  var prefix = cfg.filePrefix === "GGH" ? "GGH" : "UGT";
+  var legacy = prefix === "UGT";
   var files = version ? {
-    setup: "UGT-Setup-" + version + ".exe",
-    portable: "UGT-" + version + "-portable.zip",
-    linux: "UGT-" + version + "-linux-x64.tar.gz",
-    android: "UGT-" + version + "-android.apk",
-    ios: "UGT-" + version + "-ios.ipa"
+    setup: prefix + "-Setup-" + version + ".exe",
+    portable: prefix + "-" + version + (legacy ? "-portable.zip" : "-portable-win-x64.zip"),
+    linux: prefix + "-" + version + (legacy ? "-linux-x64.tar.gz" : "-linux-x64.tgz"),
+    android: prefix + "-" + version + "-android.apk",
+    ios: prefix + "-" + version + "-ios.ipa"
   } : {};
   var base = "https://github.com/" + repo + "/releases/download/v" + version + "/";
+
+  // Noms qui dépendent du préfixe : exécutable portable, commande Linux, extension de l'archive Linux.
+  var names = { exe: prefix + ".exe", cmd: prefix.toLowerCase(), linuxExt: legacy ? ".tar.gz" : ".tgz" };
+  document.querySelectorAll("[data-name]").forEach(function (el) {
+    var v = names[el.getAttribute("data-name")];
+    if (v) el.textContent = v;
+  });
+  document.querySelectorAll("[data-file]").forEach(function (el) {
+    var v = files[el.getAttribute("data-file")];
+    if (v) el.textContent = v;
+  });
 
   document.querySelectorAll("[data-dl]").forEach(function (a) {
     var name = files[a.getAttribute("data-dl")];
@@ -98,27 +113,7 @@
     document.querySelectorAll("[data-mac-note]").forEach(function (el) { el.hidden = false; });
   }
 
-  /* 4. Interrupteurs de l'en-tête : thème clair/sombre et langue --------------------------------- */
-  var root = document.documentElement;
-  var darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  function isDark() {
-    var t = root.getAttribute("data-theme");
-    return t ? t === "dark" : !!(darkQuery && darkQuery.matches);
-  }
-  var themeSwitch = document.querySelector("[data-theme-switch]");
-  function syncTheme() {
-    if (themeSwitch) themeSwitch.setAttribute("aria-checked", isDark() ? "true" : "false");
-  }
-  if (themeSwitch) {
-    syncTheme();
-    themeSwitch.addEventListener("click", function () {
-      var next = isDark() ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("ggh-theme", next); } catch (e) { /* ignoré */ }
-      syncTheme();
-    });
-    if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", syncTheme);
-  }
+  /* 4. Interrupteur de langue de l'en-tête ------------------------------------------------------------ */
   document.querySelectorAll("[data-lang-switch]").forEach(function (btn) {
     btn.addEventListener("click", function () { window.location.href = btn.getAttribute("data-lang-url"); });
   });

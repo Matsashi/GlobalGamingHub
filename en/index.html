@@ -21,15 +21,14 @@
   <meta property="og:image" content="https://matsashi.github.io/GlobalGamingHub/assets/img/screenshots/accueil.jpg">
   <meta property="og:image:alt" content="Global Gaming Hub home screen">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#121214">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../favicon.png">
-  <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../config.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/carousel.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -41,12 +40,10 @@
       <ul>
         <li><a href="#features">Features</a></li>
         <li><a href="#platforms">Platforms</a></li>
-        <li><a href="#screenshots">Screenshots</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
     <div class="header-tools" role="group" aria-label="Display settings">
-      <button type="button" class="switch" role="switch" aria-checked="false" data-theme-switch data-label-on="Dark mode" aria-label="Dark mode"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">Dark</span></button>
       <button type="button" class="switch" role="switch" aria-checked="true" data-lang-switch data-lang-url="../index.html" aria-label="Switch to French (version française)"><span class="switch-opt" aria-hidden="true">FR</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">EN</span></button>
       <a class="nav-cta" href="#download">Download</a>
     </div>
@@ -71,8 +68,30 @@
         <p class="hero-meta" data-mac-note hidden>macOS is not supported yet: please pick another platform below.</p>
         <span data-ios-help="#ios" hidden></span>
       </div>
-      <div class="hero-shot">
-        <img src="../assets/img/screenshots/accueil.jpg" width="1600" height="988" alt="GGH home screen (French interface): last game played, personal stats, latest achievements and games close to 100%.">
+      <div class="hero-shot carousel" role="group" aria-roledescription="carousel" aria-label="App preview" data-carousel data-label-slide="of" data-label-pause="Pause automatic scrolling" data-label-play="Resume automatic scrolling" data-label-goto="Show image">
+        <div class="carousel-viewport" data-carousel-viewport tabindex="0" aria-label="GGH screenshots">
+          <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <img src="../assets/img/screenshots/accueil.jpg" width="1600" height="988" alt="GGH home screen (French interface): last game played, personal stats, latest achievements and games close to 100%.">
+          </figure>
+          <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <img src="../assets/img/screenshots/bibliotheque.jpg" width="1600" height="988" loading="lazy" alt="Library: favorites and all games as covers, with playtime and achievement progress.">
+          </figure>
+          <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <img src="../assets/img/screenshots/fiche-jeu.jpg" width="1600" height="988" loading="lazy" alt="Game page: banner, playtime, unlocked achievements and next achievements to aim for.">
+          </figure>
+          <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <img src="../assets/img/screenshots/statistiques.jpg" width="1600" height="988" loading="lazy" alt="Statistics: records, achievements per year, most played games, time per platform.">
+          </figure>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="carousel-dots" data-carousel-dots></div>
+          <div class="carousel-end">
+            <button type="button" class="carousel-btn" data-carousel-toggle aria-label="Pause automatic scrolling" hidden><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" hidden><path d="M8 5l11 7-11 7z"/></svg></button>
+            <button type="button" class="carousel-btn" data-carousel-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
       </div>
     </div>
   </section>
@@ -80,19 +99,74 @@
   <section class="section" id="features" aria-labelledby="title-features">
     <div class="container">
       <h2 id="title-features">Your whole gaming journey, in one place</h2>
-      <div class="grid grid-3">
-        <article class="card"><h3>Automatic session tracking</h3><p>GGH detects the game you launch, opens a session, counts your playtime and closes it when you stop, with no action on your part. It keeps working from the system tray.</p></article>
-        <article class="card"><h3>Unified library</h3><p>A game owned on several platforms becomes a single entry with its editions. Covers, banners, imported playtime, notes, status and a backlog.</p></article>
-        <article class="card"><h3>Achievements and trophies</h3><p>Catalog, unlocks and rarity from every platform, live notifications while playing, and pinned achievements in an in-game overlay.</p></article>
-        <article class="card"><h3>GGH achievements</h3><p>Cross-platform tiered achievements computed from your whole history: playtime, completed games, rarity, streaks… Can be turned off.</p></article>
-        <article class="card"><h3>Personal goals</h3><p>Your own challenges for any game: finish without dying, find everything, beat it in under five hours…</p></article>
-        <article class="card"><h3>Stats and history</h3><p>Dashboard, customizable statistics, session history, manually logged sessions for off-PC play, a “Mobile” platform.</p></article>
-        <article class="card"><h3>Sharing</h3><p>Share an achievement as an image: direct posting to the Discord channels you choose, or to X, Bluesky, Facebook, Instagram, Threads and Reddit.</p></article>
-        <article class="card"><h3>Backups and exports</h3><p>Automatic database backups, restore, full JSON export, sessions and achievements as CSV.</p></article>
-        <article class="card"><h3>Mobile app</h3><p>Android and iOS: browse your library, start a timer, log a session, manage your goals. End-to-end encrypted sync with your PC.</p></article>
-        <article class="card"><h3>Plugins</h3><p>Add a connector (launcher, emulator, service) by dropping its DLL into the plugins folder.</p></article>
-        <article class="card"><h3>9 languages</h3><p>French, English, Spanish, German, Italian, Brazilian Portuguese, Russian, Simplified Chinese and Japanese. Dark, light or system theme.</p></article>
-        <article class="card"><h3>Your data stays yours</h3><p>No GGH account: everything is stored locally. Keys for linked accounts are encrypted on your PC and only sent to the service they belong to.</p></article>
+      <div class="features">
+        <div class="feature">
+          <div><h3>Automatic session tracking</h3><p>GGH detects the game you launch, opens a session, counts your playtime and closes it when you stop, with no action on your part. It keeps working from the system tray.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/suivi-automatique.jpg" width="1330" height="500" loading="lazy" alt="GGH home (French interface): last game played with its playtime, date of the last session and achievement progress.">
+            <img src="../assets/img/screenshots/historique-sessions.jpg" width="1290" height="350" loading="lazy" alt="Sessions tab of a game page (French interface): button to log a game played elsewhere and the list of tracked sessions with date, platform and duration.">
+          </figure>
+        </div>
+        <div class="feature">
+          <div><h3>Unified library</h3><p>A game owned on several platforms becomes a single entry with its editions. Covers, banners, imported playtime, notes, status and a backlog.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/bibliotheque-editions.jpg" width="1290" height="350" loading="lazy" alt="Editions tab of a game page (French interface): the Steam edition with its achievements and playtime, and the option to attach the same game from another platform.">
+          </figure>
+        </div>
+        <div class="feature">
+          <div><h3>Achievements and trophies</h3><p>Catalog, unlocks and rarity from every platform, live notifications while playing, and pinned achievements in an in-game overlay.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/succes-trophees.jpg" width="1300" height="520" loading="lazy" alt="Achievements page (French interface): key figures (unlocked, rare, ultra-rare) and latest achievements with their rarity and unlock date.">
+          </figure>
+        </div>
+        <div class="feature">
+          <div><h3>GGH achievements</h3><p>Cross-platform tiered achievements computed from your whole history: playtime, completed games, rarity, streaks… Can be turned off.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/succes-ggh.jpg" width="1130" height="600" loading="lazy" alt="GGH achievements tab (French interface): unlocked GGH-specific achievements such as first session, five sessions or one hundred hours.">
+          </figure>
+        </div>
+        <div class="feature">
+          <div><h3>Personal goals</h3><p>Your own challenges for any game: finish without dying, find everything, beat it in under five hours…</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/objectifs.jpg" width="1270" height="770" loading="lazy" alt="Goals page (French interface): form to create a goal and a pinned goal in progress.">
+          </figure>
+        </div>
+        <div class="feature">
+          <div><h3>Stats and history</h3><p>Dashboard, customizable statistics, session history, manually logged sessions for off-PC play, a “Mobile” platform.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/statistiques-graphiques.jpg" width="1300" height="560" loading="lazy" alt="Statistics page (French interface): records, achievements unlocked per year and tracked time per month.">
+          </figure>
+        </div>
+        <div class="feature">
+          <div><h3>Sharing</h3><p>Share an achievement as an image: direct posting to the Discord channels you choose, or to X, Bluesky, Facebook, Instagram, Threads and Reddit.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/partage-succes.jpg" width="1400" height="850" loading="lazy" alt="Share an achievement window (French interface): preview of the generated image, post text and buttons for Facebook, Instagram, X, Reddit, Threads, Discord and Bluesky.">
+          </figure>
+        </div>
+        <div class="feature">
+          <div><h3>Backups and exports</h3><p>Automatic database backups, restore, full JSON export, sessions and achievements as CSV.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/sauvegardes-exports.jpg" width="1260" height="816" loading="lazy" alt="Settings, Data (French interface): automatic and manual backup, restoring a backup, then full JSON export and CSV export.">
+          </figure>
+        </div>
+        <div class="feature feature-text">
+          <div><h3>Mobile app</h3><p>Android and iOS: browse your library, start a timer, log a session, manage your goals. End-to-end encrypted sync with your PC.</p></div>
+        </div>
+        <div class="feature feature-text">
+          <div><h3>Plugins</h3><p>Add a connector (launcher, emulator, service) by dropping its DLL into the plugins folder.</p></div>
+        </div>
+        <div class="feature">
+          <div><h3>9 languages</h3><p>French, English, Spanish, German, Italian, Brazilian Portuguese, Russian, Simplified Chinese and Japanese.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/langues.jpg" width="1240" height="530" loading="lazy" alt="Settings, Language (French interface): drop-down list of the nine interface languages.">
+          </figure>
+        </div>
+        <div class="feature">
+          <div><h3>Your data stays yours</h3><p>No GGH account: everything is stored locally. Keys for linked accounts are encrypted on your PC and only sent to the service they belong to.</p></div>
+          <figure class="feature-media">
+            <img src="../assets/img/screenshots/comptes-lies.jpg" width="1260" height="530" loading="lazy" alt="Settings, Linked accounts (French interface): Steam and PlayStation linked with tracking on and last sync, Xbox and RetroAchievements ready to be linked.">
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -100,52 +174,32 @@
   <section class="section section-alt" id="platforms" aria-labelledby="title-platforms">
     <div class="container">
       <h2 id="title-platforms">Supported platforms</h2>
-      <div class="table-wrap">
-        <table>
-          <caption class="visually-hidden">Sources supported by GGH, data retrieved and required setup</caption>
-          <thead><tr><th scope="col">Source</th><th scope="col">What GGH retrieves</th><th scope="col">Setup</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Steam</th><td>Installed and running games, library, playtime, achievements and rarity</td><td>“Sign in through Steam”; Steam Web API key for achievements, rarity and owned games</td></tr>
-            <tr><th scope="row">Xbox (consoles and PC)</th><td>Library, achievements</td><td>Personal OpenXBL key (third-party service, Microsoft sign-in)</td></tr>
-            <tr><th scope="row">PlayStation (PS5, PS4, PS3, PS Vita)</th><td>Trophies; PS4/PS5 playtime if your game history is visible</td><td>Just your PSN name, with trophies visible to “Anyone”. Sony has no public API, so this may change without notice.</td></tr>
-            <tr><th scope="row">RetroAchievements</th><td>Retro game achievements, live unlocks</td><td>Username and Web API key</td></tr>
-            <tr><th scope="row">Epic Games, GOG, Ubisoft Connect, Xbox app, Battle.net, Riot Games, Ankama Launcher, CurseForge</th><td>Installed games, sessions and playtime</td><td>None: automatic detection (Windows)</td></tr>
-            <tr><th scope="row">Emulators (30)</th><td>Running game, sessions; RetroAchievements detected automatically in RetroArch, Dolphin, PCSX2, DuckStation and PPSSPP</td><td>None</td></tr>
-            <tr><th scope="row">Games without a launcher</th><td>Sessions and playtime</td><td>Library › “Add a game”, then pick the executable</td></tr>
-            <tr><th scope="row">IGDB</th><td>Missing covers and banners</td><td>Optional: Twitch application credentials</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="section-intro mt">All names and trademarks belong to their respective owners. GGH is not affiliated with any of them (<a href="../marques.html" hreflang="fr">trademarks, in French</a>).</p>
+      <h3 class="logo-title">Platforms and launchers</h3>
+      <ul class="logos" aria-label="Supported platforms and launchers">
+        <li><img src="../assets/img/logos/steam.svg" width="36" height="36" alt="Steam" title="Steam"></li>
+        <li><img src="../assets/img/logos/xbox.svg" width="36" height="36" alt="Xbox" title="Xbox"></li>
+        <li><img src="../assets/img/logos/playstation.svg" width="36" height="36" alt="PlayStation" title="PlayStation"></li>
+        <li><img src="../assets/img/logos/retroachievements.svg" width="36" height="36" alt="RetroAchievements" title="RetroAchievements"></li>
+        <li><img src="../assets/img/logos/epicgames.svg" width="36" height="36" alt="Epic Games" title="Epic Games"></li>
+        <li><img src="../assets/img/logos/gogdotcom.svg" width="36" height="36" alt="GOG" title="GOG"></li>
+        <li><img src="../assets/img/logos/ubisoft.svg" width="36" height="36" alt="Ubisoft Connect" title="Ubisoft Connect"></li>
+        <li><img src="../assets/img/logos/battledotnet.svg" width="36" height="36" alt="Battle.net" title="Battle.net"></li>
+        <li><img src="../assets/img/logos/riotgames.svg" width="36" height="36" alt="Riot Games" title="Riot Games"></li>
+        <li><img src="../assets/img/logos/curseforge.svg" width="36" height="36" alt="CurseForge" title="CurseForge"></li>
+        <li><img src="../assets/img/logos/igdb.svg" width="36" height="36" alt="IGDB" title="IGDB"></li>
+        <li class="logo-name">Ankama Launcher</li>
+      </ul>
+      <h3 class="logo-title">Supported emulators</h3>
+      <ul class="logos" aria-label="Supported emulators">
+        <li><img src="../assets/img/logos/retroarch.svg" width="36" height="36" alt="RetroArch" title="RetroArch"></li>
+        <li><img src="../assets/img/logos/dolphin.svg" width="36" height="36" alt="Dolphin" title="Dolphin"></li>
+        <li class="logo-name">PCSX2</li><li class="logo-name">DuckStation</li><li class="logo-name">PPSSPP</li><li class="logo-name">RPCS3</li><li class="logo-name">Cemu</li><li class="logo-name">MAME</li><li class="logo-name">Ryujinx</li><li class="logo-name">Yuzu and forks</li><li class="logo-name">Citra, Lime3DS, Azahar</li><li class="logo-name">melonDS</li><li class="logo-name">Xemu</li><li class="logo-name">Xenia</li><li class="logo-name">Vita3K</li><li class="logo-name">Flycast</li><li class="logo-name">mGBA</li><li class="logo-name">VisualBoyAdvance-M</li><li class="logo-name">SameBoy</li><li class="logo-name">BGB</li><li class="logo-name">DeSmuME</li><li class="logo-name">pSX</li><li class="logo-name">Snes9x</li><li class="logo-name">bsnes</li><li class="logo-name">Mesen</li><li class="logo-name">FCEUX</li><li class="logo-name">Project64</li><li class="logo-name">simple64</li><li class="logo-name">ScummVM</li><li class="logo-name">Redream</li>
+      </ul>
+      <p class="section-intro mt">All names, trademarks and logos belong to their respective owners. GGH is not affiliated with any of them (<a href="../marques.html" hreflang="fr">trademarks, in French</a>).</p>
     </div>
   </section>
 
-  <section class="section" id="screenshots" aria-labelledby="title-screenshots">
-    <div class="container">
-      <h2 id="title-screenshots">Screenshots</h2>
-      <p class="section-intro">Shown with the French interface; GGH uses your system language by default.</p>
-      <div class="gallery">
-        <figure>
-          <a href="../assets/img/screenshots/bibliotheque.jpg"><img src="../assets/img/screenshots/bibliotheque.jpg" width="1600" height="988" loading="lazy" alt="Library: favorites and all games as covers, with playtime and achievement progress."></a>
-          <figcaption>Library: covers, playtime and achievement progress.</figcaption>
-        </figure>
-        <figure>
-          <a href="../assets/img/screenshots/fiche-jeu.jpg"><img src="../assets/img/screenshots/fiche-jeu.jpg" width="1600" height="988" loading="lazy" alt="Game page: banner, playtime, unlocked achievements and next achievements to aim for."></a>
-          <figcaption>Game page: playtime, unlocked and next achievements.</figcaption>
-        </figure>
-        <figure>
-          <a href="../assets/img/screenshots/statistiques.jpg"><img src="../assets/img/screenshots/statistiques.jpg" width="1600" height="988" loading="lazy" alt="Statistics: records, achievements per year, most played games, time per platform."></a>
-          <figcaption>Statistics: records, achievements per year, time per platform.</figcaption>
-        </figure>
-        <figure>
-          <a href="../assets/img/screenshots/accueil.jpg"><img src="../assets/img/screenshots/accueil.jpg" width="1600" height="988" loading="lazy" alt="Home: last game, personal stats, latest achievements, games close to 100%."></a>
-          <figcaption>Home: last game, latest achievements, games close to 100%.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="download" aria-labelledby="title-download">
+  <section class="section" id="download" aria-labelledby="title-download">
     <div class="container">
       <h2 id="title-download">Download GGH <span class="visually-hidden">version</span> <small data-version>1.0.0.10</small></h2>
       <p class="section-intro">Everything GGH needs is included: nothing else to install. Later updates install automatically after their signature is verified. <a data-release-page href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest" rel="noopener">Release notes</a> · <a href="https://github.com/Matsashi/UniversalGamingTracker/releases" rel="noopener">all versions</a></p>
@@ -154,11 +208,11 @@
           <h3>Windows</h3>
           <a class="btn btn-primary" data-dl="setup" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Installer (.exe)</a>
           <a class="btn btn-secondary" data-dl="portable" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Portable (.zip)</a>
-          <ul><li>Windows 64-bit (x64), designed for Windows 11.</li><li>Per-user install, no administrator rights.</li><li>Portable: unzip, then run <code>UGT.exe</code>.</li></ul>
+          <ul><li>Windows 64-bit (x64), designed for Windows 11.</li><li>Per-user install, no administrator rights.</li><li>Portable: unzip, then run <code data-name="exe">UGT.exe</code>.</li></ul>
         </article>
         <article class="card dl-card" data-os-card="linux">
           <h3>Linux</h3>
-          <a class="btn btn-primary" data-dl="linux" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Archive (.tar.gz)</a>
+          <a class="btn btn-primary" data-dl="linux" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Archive (<span data-name="linuxExt">.tar.gz</span>)</a>
           <ul><li>Linux 64-bit (x64) with a desktop (X11, or Wayland via XWayland).</li><li>Extract, then run <code>sh install.sh</code>.</li></ul>
         </article>
         <article class="card dl-card" data-os-card="android">
@@ -186,13 +240,13 @@
     </div>
   </section>
 
-  <section class="section faq" id="faq" aria-labelledby="title-faq">
+  <section class="section section-alt faq" id="faq" aria-labelledby="title-faq">
     <div class="container">
       <h2 id="title-faq">FAQ</h2>
       <details><summary>Is GGH free? Do I need an account?</summary><div><p>GGH is a free download and needs no GGH account. Only the services you choose to link (Steam, Xbox, RetroAchievements…) use your own accounts or keys.</p></div></details>
-      <details><summary>Where is my data stored?</summary><div><p>On your device: <code>%LOCALAPPDATA%\UniversalGamingTracker</code> on Windows, <code>~/.local/share/UniversalGamingTracker</code> on Linux. Linked-account keys are encrypted there.</p></div></details>
+      <details><summary>Where is my data stored?</summary><div><p>On your device: <code>%LOCALAPPDATA%\GlobalGamingHub</code> on Windows, <code>~/.local/share/GlobalGamingHub</code> on Linux. Linked-account keys are encrypted there.</p></div></details>
       <details><summary>How does mobile sync work?</summary><div><p>Pair your phone by scanning a QR code shown on the PC and confirming a 6-digit code. PC and phone exchange data through an online relay that only ever sees <strong>encrypted</strong> data (AES-256); the key only travels through the QR code.</p></div></details>
-      <details><summary>I used “Universal Gaming Tracker” (UGT). What now?</summary><div><p>GGH is UGT's new name. Files keep the <code>UGT</code> prefix and an existing install updates while keeping all its data.</p></div></details>
+      <details><summary>I used “Universal Gaming Tracker” (UGT). What now?</summary><div><p>GGH is UGT's new name. An existing install updates itself to GGH: your data, settings, shortcuts and launch at startup carry over. The old data folder (<code>UniversalGamingTracker</code>) is kept for 30 days as a backup, then deleted. The mobile app keeps its identity: update it as usual, no need to pair it again.</p></div></details>
       <details><summary>Is there a macOS version?</summary><div><p>Not at the moment. GGH is available for Windows, Linux, Android and iOS.</p></div></details>
     </div>
   </section>
