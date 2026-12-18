@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Crédits et licences tierces · Global Gaming Hub (GGH)</title>
+  <meta name="description" content="Composants open source utilisés par Global Gaming Hub (GGH) et leurs licences : .NET, Avalonia, SkiaSharp, Entity Framework Core, SQLite, QRCoder, police Inter et autres.">
+  <link rel="canonical" href="https://matsashi.github.io/GlobalGamingHub/credits.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Global Gaming Hub">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Crédits et licences tierces · Global Gaming Hub (GGH)">
+  <meta property="og:description" content="Composants open source utilisés par Global Gaming Hub (GGH) et leurs licences : .NET, Avalonia, SkiaSharp, Entity Framework Core, SQLite, QRCoder, police Inter et autres.">
+  <meta property="og:url" content="https://matsashi.github.io/GlobalGamingHub/credits.html">
+  <meta property="og:image" content="https://matsashi.github.io/GlobalGamingHub/assets/img/screenshots/accueil.jpg">
+  <meta property="og:image:alt" content="Écran d'accueil de Global Gaming Hub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf8ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0a18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="assets/img/ggh_round.svg" alt="" width="44" height="35"><span>Global Gaming Hub <small>GGH</small></span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html#fonctionnalites">Fonctionnalités</a></li>
+        <li><a href="index.html#plateformes">Plateformes</a></li>
+        <li><a href="index.html#apercu">Aperçu</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a class="nav-cta" href="telechargement.html">Télécharger</a></li>
+        <li><a class="lang-switch" href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English version</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="page-head">
+  <div class="container">
+    <h1>Crédits et licences tierces</h1>
+    <p>GGH s'appuie sur des composants open source. Merci à leurs auteurs. Dernière mise à jour : <span data-cfg="legalUpdated">18 décembre 2026</span>.</p>
+  </div>
+</section>
+
+<div class="container prose">
+  <p>Les composants ci-dessous sont distribués avec GGH. Chacun reste soumis à sa propre licence, dont le texte est disponible à l'adresse indiquée ; ces licences prévalent, pour ces composants, sur les <a href="conditions.html">conditions d'utilisation de GGH</a>.</p>
+
+  <h2 id="application">Application PC et mobile</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="visually-hidden">Composants tiers, auteurs et licences</caption>
+      <thead><tr><th scope="col">Composant</th><th scope="col">Auteurs</th><th scope="col">Licence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://github.com/dotnet/runtime" rel="noopener">.NET</a> (environnement d'exécution embarqué)</th><td>.NET Foundation et contributeurs</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://github.com/AvaloniaUI/Avalonia" rel="noopener">Avalonia</a> (interface ; Desktop, Fluent, Android, iOS)</th><td>Avalonia Team</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://github.com/mono/SkiaSharp" rel="noopener">SkiaSharp</a> et HarfBuzzSharp</th><td>Microsoft</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://skia.org" rel="noopener">Skia</a></th><td>Google</td><td>BSD 3-Clause</td></tr>
+        <tr><th scope="row"><a href="https://github.com/harfbuzz/harfbuzz" rel="noopener">HarfBuzz</a></th><td>Contributeurs HarfBuzz</td><td>« Old MIT »</td></tr>
+        <tr><th scope="row"><a href="https://github.com/wieslawsoltes/Svg.Skia" rel="noopener">Svg.Skia, Svg.Model, Svg.Controls.Skia.Avalonia, ShimSkiaSharp</a></th><td>Wiesław Šoltés</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://github.com/wieslawsoltes/Svg.Skia" rel="noopener">Svg.Custom</a> (dérivé de SVG.NET)</th><td>Wiesław Šoltés, contributeurs SVG.NET</td><td>Microsoft Public License (MS-PL)</td></tr>
+        <tr><th scope="row"><a href="https://github.com/TylerBrinks/ExCSS" rel="noopener">ExCSS</a></th><td>Tyler Brinks</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://github.com/rsms/inter" rel="noopener">Police Inter</a> (via Avalonia.Fonts.Inter)</th><td>Rasmus Andersson</td><td>SIL Open Font License 1.1</td></tr>
+        <tr><th scope="row"><a href="https://github.com/CommunityToolkit/dotnet" rel="noopener">CommunityToolkit.Mvvm</a></th><td>.NET Foundation, Microsoft</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://github.com/dotnet/efcore" rel="noopener">Entity Framework Core</a> et Microsoft.Data.Sqlite</th><td>.NET Foundation, Microsoft</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://github.com/dotnet/runtime" rel="noopener">Microsoft.Extensions</a> (injection de dépendances, journalisation, HTTP) et System.Security.Cryptography.ProtectedData</th><td>.NET Foundation, Microsoft</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://github.com/ericsink/SQLitePCL.raw" rel="noopener">SQLitePCLRaw</a></th><td>Eric Sink</td><td>Apache 2.0</td></tr>
+        <tr><th scope="row"><a href="https://sqlite.org" rel="noopener">SQLite</a></th><td>D. Richard Hipp et contributeurs</td><td>Domaine public</td></tr>
+        <tr><th scope="row"><a href="https://github.com/codebude/QRCoder" rel="noopener">QRCoder</a> (QR code d'appairage)</th><td>Raffael Herrmann, Shane Krueger</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="https://github.com/anthropics/anthropic-sdk-csharp" rel="noopener">SDK Anthropic pour C#</a> (récit facultatif par IA)</th><td>Anthropic</td><td>Apache 2.0</td></tr>
+        <tr><th scope="row"><a href="https://github.com/dotnet/android-libraries" rel="noopener">Xamarin.GooglePlayServices.Code.Scanner</a> (Android : lecture du QR code)</th><td>Microsoft (liaisons .NET) ; Google (bibliothèque Google Play services)</td><td>Liaisons : MIT ; bibliothèque Google : conditions du SDK Android et de Google Play services</td></tr>
+        <tr><th scope="row">Bibliothèques AndroidX (application Android)</th><td>Google, The Android Open Source Project</td><td>Apache 2.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Cette liste reprend les principaux composants. La liste exhaustive des dépendances, y compris indirectes, figure dans les fichiers de projet du logiciel.</p>
+
+  <h2 id="services">Données et services</h2>
+  <p>Selon les comptes que vous liez, les données de jeux, succès et images proviennent de Steam, OpenXBL, PlayStation Network, RetroAchievements, Riot Games et IGDB, et restent la propriété de leurs ayants droit (voir <a href="marques.html">marques et non-affiliation</a>).</p>
+
+  <h2 id="site">Ce site</h2>
+  <p>Ce site est écrit en HTML, CSS et JavaScript sans bibliothèque ni police externe. Il utilise les polices déjà installées sur votre appareil. Logo et captures d'écran : © éditeur de GGH ; les jaquettes visibles sur les captures appartiennent à leurs éditeurs respectifs.</p>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/ggh_round.svg" alt="" width="44" height="35"><span>Global Gaming Hub</span></a>
+        <p>Votre mémoire vidéoludique personnelle. GGH est un projet indépendant, qui n'est affilié à aucun éditeur de jeux, fabricant de consoles ni plateforme. <a href="marques.html">Marques et non-affiliation</a>.</p>
+      </div>
+      <nav aria-label="Le logiciel">
+        <h2>Le logiciel</h2>
+        <ul>
+          <li><a href="telechargement.html">Télécharger</a></li>
+          <li><a href="https://github.com/Matsashi/UniversalGamingTracker/releases" rel="noopener">Toutes les versions</a></li>
+          <li><a href="credits.html" aria-current="page">Crédits et licences tierces</a></li>
+          <li><a href="contact.html">Contact et signalement</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Informations légales">
+        <h2>Informations légales</h2>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="conditions.html">Conditions d'utilisation et licence</a></li>
+          <li><a href="marques.html">Marques et non-affiliation</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-legal">© <span data-year>2026</span> Matsashi — Global Gaming Hub. Ce site n'utilise aucun cookie, aucun traceur et aucune mesure d'audience.</p>
+  </div>
+</footer>
+</body>
+</html>
