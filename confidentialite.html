@@ -22,6 +22,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon.png">
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -38,10 +39,13 @@
         <li><a href="index.html#plateformes">Plateformes</a></li>
         <li><a href="index.html#apercu">Aperçu</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
-        <li><a class="nav-cta" href="telechargement.html">Télécharger</a></li>
-        <li><a class="lang-switch" href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English version</span></a></li>
       </ul>
     </nav>
+    <div class="header-tools" role="group" aria-label="Affichage">
+      <button type="button" class="switch" role="switch" aria-checked="false" data-theme-switch aria-label="Mode sombre"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">Sombre</span></button>
+      <button type="button" class="switch" role="switch" aria-checked="false" data-lang-switch data-lang-url="en/index.html" aria-label="English version (switch to English)"><span class="switch-opt" aria-hidden="true">FR</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">EN</span></button>
+      <a class="nav-cta" href="telechargement.html">Télécharger</a>
+    </div>
   </div>
 </header>
 
@@ -81,7 +85,7 @@
 
   <h2 id="site">2. Le site web</h2>
   <h3>Aucun cookie, aucun traceur</h3>
-  <p>Ce site est composé de pages statiques. Il ne dépose <strong>aucun cookie</strong>, n'utilise aucun stockage local du navigateur, aucun outil de mesure d'audience, aucun bouton de réseau social, aucune police, bibliothèque ou ressource chargée depuis un service tiers. Il n'interroge aucune API externe. Le petit script de la page de téléchargement détecte votre système d'exploitation <strong>dans votre navigateur uniquement</strong>, pour mettre en avant le bon fichier : cette information n'est ni enregistrée ni transmise.</p>
+  <p>Ce site est composé de pages statiques. Il ne dépose <strong>aucun cookie</strong>, ne mémorise que votre choix de thème clair/sombre dans le stockage local de votre navigateur (une préférence d'affichage qui reste sur votre appareil, n'est jamais transmise et s'efface avec les données du site), n'utilise aucun outil de mesure d'audience, aucun bouton de réseau social, aucune police, bibliothèque ou ressource chargée depuis un service tiers. Il n'interroge aucune API externe. Le petit script de la page de téléchargement détecte votre système d'exploitation <strong>dans votre navigateur uniquement</strong>, pour proposer le bon fichier : cette information n'est ni enregistrée ni transmise.</p>
   <p>C'est pourquoi aucun bandeau de consentement n'est affiché : l'article 82 de la loi Informatique et Libertés n'impose de recueillir un consentement que pour les cookies et traceurs non strictement nécessaires, et ce site n'en utilise aucun.</p>
   <h3>Hébergement</h3>
   <p>Le site est hébergé par GitHub, Inc. (GitHub Pages). Comme tout serveur web, celui de GitHub reçoit l'adresse IP de votre appareil et les informations techniques de chaque requête (navigateur, page demandée, date). GitHub indique conserver ces journaux pour assurer la sécurité et le bon fonctionnement du service ; l'éditeur n'y a pas accès. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.</p>

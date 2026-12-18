@@ -2,7 +2,8 @@
  * Global Gaming Hub — script du site (vanilla, sans dépendance).
  * - remplit les champs [data-cfg] à partir de config.js ;
  * - construit les liens de téléchargement directs pour la version de config.js ;
- * - met en avant le téléchargement adapté au système du visiteur (détection locale, rien n'est envoyé).
+ * - adapte le bouton principal au système du visiteur (détection locale, rien n'est envoyé) ;
+ * - gère les interrupteurs de thème et de langue de l'en-tête.
  * Sans JavaScript, le site reste utilisable : les liens pointent vers la page des releases.
  */
 (function () {
@@ -97,15 +98,32 @@
     document.querySelectorAll("[data-mac-note]").forEach(function (el) { el.hidden = false; });
   }
 
-  document.querySelectorAll("[data-os-card]").forEach(function (card) {
-    if (card.getAttribute("data-os-card") === os) {
-      card.classList.add("is-recommended");
-      var badge = card.querySelector(".badge-recommended");
-      if (badge) badge.hidden = false;
-    }
+  /* 4. Interrupteurs de l'en-tête : thème clair/sombre et langue --------------------------------- */
+  var root = document.documentElement;
+  var darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : !!(darkQuery && darkQuery.matches);
+  }
+  var themeSwitch = document.querySelector("[data-theme-switch]");
+  function syncTheme() {
+    if (themeSwitch) themeSwitch.setAttribute("aria-checked", isDark() ? "true" : "false");
+  }
+  if (themeSwitch) {
+    syncTheme();
+    themeSwitch.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("ggh-theme", next); } catch (e) { /* ignoré */ }
+      syncTheme();
+    });
+    if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", syncTheme);
+  }
+  document.querySelectorAll("[data-lang-switch]").forEach(function (btn) {
+    btn.addEventListener("click", function () { window.location.href = btn.getAttribute("data-lang-url"); });
   });
 
-  /* 4. Année du pied de page -------------------------------------------------------------------- */
+  /* 5. Année du pied de page -------------------------------------------------------------------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
   });

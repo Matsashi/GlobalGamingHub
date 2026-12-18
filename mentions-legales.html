@@ -22,6 +22,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon.png">
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -38,10 +39,13 @@
         <li><a href="index.html#plateformes">Plateformes</a></li>
         <li><a href="index.html#apercu">Aperçu</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
-        <li><a class="nav-cta" href="telechargement.html">Télécharger</a></li>
-        <li><a class="lang-switch" href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English version</span></a></li>
       </ul>
     </nav>
+    <div class="header-tools" role="group" aria-label="Affichage">
+      <button type="button" class="switch" role="switch" aria-checked="false" data-theme-switch aria-label="Mode sombre"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">Sombre</span></button>
+      <button type="button" class="switch" role="switch" aria-checked="false" data-lang-switch data-lang-url="en/index.html" aria-label="English version (switch to English)"><span class="switch-opt" aria-hidden="true">FR</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">EN</span></button>
+      <a class="nav-cta" href="telechargement.html">Télécharger</a>
+    </div>
   </div>
 </header>
 

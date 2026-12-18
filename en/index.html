@@ -26,6 +26,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../favicon.png">
+  <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../config.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
@@ -42,10 +43,13 @@
         <li><a href="#platforms">Platforms</a></li>
         <li><a href="#screenshots">Screenshots</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a class="nav-cta" href="#download">Download</a></li>
-        <li><a class="lang-switch" href="../index.html" hreflang="fr" lang="fr"><span aria-hidden="true">FR</span><span class="visually-hidden">Version française</span></a></li>
       </ul>
     </nav>
+    <div class="header-tools" role="group" aria-label="Display settings">
+      <button type="button" class="switch" role="switch" aria-checked="false" data-theme-switch data-label-on="Dark mode" aria-label="Dark mode"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">Dark</span></button>
+      <button type="button" class="switch" role="switch" aria-checked="true" data-lang-switch data-lang-url="../index.html" aria-label="Switch to French (version française)"><span class="switch-opt" aria-hidden="true">FR</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">EN</span></button>
+      <a class="nav-cta" href="#download">Download</a>
+    </div>
   </div>
 </header>
 
@@ -147,26 +151,22 @@
       <p class="section-intro">Everything GGH needs is included: nothing else to install. Later updates install automatically after their signature is verified. <a data-release-page href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest" rel="noopener">Release notes</a> · <a href="https://github.com/Matsashi/UniversalGamingTracker/releases" rel="noopener">all versions</a></p>
       <div class="dl-grid">
         <article class="card dl-card" data-os-card="windows">
-          <span class="badge-recommended" hidden>Your system</span>
           <h3>Windows</h3>
           <a class="btn btn-primary" data-dl="setup" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Installer (.exe)</a>
           <a class="btn btn-secondary" data-dl="portable" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Portable (.zip)</a>
           <ul><li>Windows 64-bit (x64), designed for Windows 11.</li><li>Per-user install, no administrator rights.</li><li>Portable: unzip, then run <code>UGT.exe</code>.</li></ul>
         </article>
         <article class="card dl-card" data-os-card="linux">
-          <span class="badge-recommended" hidden>Your system</span>
           <h3>Linux</h3>
           <a class="btn btn-primary" data-dl="linux" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Archive (.tar.gz)</a>
           <ul><li>Linux 64-bit (x64) with a desktop (X11, or Wayland via XWayland).</li><li>Extract, then run <code>sh install.sh</code>.</li></ul>
         </article>
         <article class="card dl-card" data-os-card="android">
-          <span class="badge-recommended" hidden>Your system</span>
           <h3>Android</h3>
           <a class="btn btn-primary" data-dl="android" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">App (.apk)</a>
           <ul><li>Android 8.0 or later, phone or tablet.</li><li>Allow installing apps from your browser when asked.</li></ul>
         </article>
         <article class="card dl-card" data-os-card="ios">
-          <span class="badge-recommended" hidden>Your system</span>
           <h3>iOS / iPadOS</h3>
           <a class="btn btn-primary" data-dl="ios" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">Unsigned .ipa</a>
           <ul><li>iOS / iPadOS 15 or later.</li><li>Sideload it yourself: <a href="#ios">see below</a>.</li></ul>

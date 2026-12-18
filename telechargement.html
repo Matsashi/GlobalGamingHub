@@ -22,6 +22,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon.png">
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -38,10 +39,13 @@
         <li><a href="index.html#plateformes">Plateformes</a></li>
         <li><a href="index.html#apercu">Aperçu</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
-        <li><a class="nav-cta" href="telechargement.html" aria-current="page">Télécharger</a></li>
-        <li><a class="lang-switch" href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English version</span></a></li>
       </ul>
     </nav>
+    <div class="header-tools" role="group" aria-label="Affichage">
+      <button type="button" class="switch" role="switch" aria-checked="false" data-theme-switch aria-label="Mode sombre"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">Sombre</span></button>
+      <button type="button" class="switch" role="switch" aria-checked="false" data-lang-switch data-lang-url="en/index.html" aria-label="English version (switch to English)"><span class="switch-opt" aria-hidden="true">FR</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-opt" aria-hidden="true">EN</span></button>
+      <a class="nav-cta" href="telechargement.html" aria-current="page">Télécharger</a>
+    </div>
   </div>
 </header>
 
@@ -59,7 +63,6 @@
     <h2 id="titre-plateformes-dl" class="visually-hidden">Choisissez votre plateforme</h2>
     <div class="dl-grid">
       <article class="card dl-card" data-os-card="windows">
-        <span class="badge-recommended" hidden>Votre système</span>
         <h3>Windows</h3>
         <a class="btn btn-primary" data-dl="setup" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
@@ -75,7 +78,6 @@
       </article>
 
       <article class="card dl-card" data-os-card="linux">
-        <span class="badge-recommended" hidden>Votre système</span>
         <h3>Linux</h3>
         <a class="btn btn-primary" data-dl="linux" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
@@ -89,7 +91,6 @@
       </article>
 
       <article class="card dl-card" data-os-card="android">
-        <span class="badge-recommended" hidden>Votre système</span>
         <h3>Android</h3>
         <a class="btn btn-primary" data-dl="android" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
@@ -104,7 +105,6 @@
       </article>
 
       <article class="card dl-card" data-os-card="ios" id="ios-carte">
-        <span class="badge-recommended" hidden>Votre système</span>
         <h3>iOS / iPadOS</h3>
         <a class="btn btn-primary" data-dl="ios" href="https://github.com/Matsashi/UniversalGamingTracker/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>

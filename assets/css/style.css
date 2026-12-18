@@ -30,7 +30,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #121214;
     --bg-alt: #0c0c0e;
     --surface: #1b1b1f;
@@ -48,8 +48,30 @@
     --warn: #e2b54c;
     --todo-bg: #1e2f45;
     --todo-text: #f4f4f6;
+    color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #121214;
+  --bg-alt: #0c0c0e;
+  --surface: #1b1b1f;
+  --surface-2: #25252a;
+  --border: #2a2a30;
+  --text: #f4f4f6;
+  --muted: #a3a3ad;
+  --faint: #6e6e78;
+  --link: #3d8ef0;
+  --accent: #3d8ef0;
+  /* Boutons : bleu de l'app en thème clair, pour un texte blanc conforme WCAG AA */
+  --cta-bg: #1f6fd6;
+  --cta-hover: #2c80ea;
+  --cta-text: #ffffff;
+  --warn: #e2b54c;
+  --todo-bg: #1e2f45;
+  --todo-text: #f4f4f6;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -108,13 +130,28 @@ h3 { font-size: 1.15rem; margin: 0 0 0.4em; }
 .brand img { width: 44px; height: auto; }
 .brand span small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--muted); }
 .site-nav { margin-left: auto; }
+.header-tools { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
 .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 0.3rem; margin: 0; padding: 0; }
 .site-nav a { display: inline-block; padding: 0.4rem 0.75rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 .site-nav a:hover { background: var(--surface); color: var(--text); }
 .site-nav a[aria-current="page"] { background: var(--surface-2); color: var(--text); }
+.header-tools .nav-cta { display: inline-block; padding: 0.4rem 0.9rem; border-radius: 6px; text-decoration: none; font-size: 0.95rem; background: var(--cta-bg); color: var(--cta-text); font-weight: 600; }
+.header-tools .nav-cta:hover { background: var(--cta-hover); color: var(--cta-text); }
 .site-nav .nav-cta { background: var(--cta-bg); color: var(--cta-text); font-weight: 600; }
 .site-nav .nav-cta:hover { background: var(--cta-hover); color: var(--cta-text); }
-.lang-switch { font-size: 0.9rem; }
+/* Interrupteurs (role="switch") : piste + curseur, libellés de part et d'autre */
+.switch { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.2rem; background: none; border: 0; border-radius: 6px; font: inherit; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+.switch:hover { color: var(--text); }
+.switch-track { position: relative; width: 34px; height: 18px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); flex: none; transition: background 0.15s, border-color 0.15s; }
+.switch-thumb { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: transform 0.15s, background 0.15s; }
+.switch[aria-checked="true"] .switch-track { background: var(--cta-bg); border-color: var(--cta-bg); }
+.switch[aria-checked="true"] .switch-thumb { transform: translateX(16px); background: #ffffff; }
+@media (max-width: 720px) {
+  .site-header .container { gap: 0.4rem 0.8rem; }
+  .site-nav { margin-left: 0; width: 100%; order: 3; }
+  .header-tools { margin-left: auto; gap: 0.5rem; }
+  .brand span small { display: none; }
+}
 
 /* Boutons (comme dans l'application : 6 px, texte semi-gras, bleu plein) ------------------------- */
 .btn {
@@ -177,8 +214,6 @@ tbody th { font-weight: 600; }
 .dl-card .btn { width: 100%; }
 .dl-card .file { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); word-break: break-all; }
 .dl-card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.95rem; }
-.dl-card.is-recommended { border-top: 3px solid var(--accent); }
-.badge-recommended { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
 
 .callout { border-left: 3px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; margin: 1.2rem 0; }
 .callout p:first-child { margin-top: 0; }
