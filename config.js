@@ -13,14 +13,14 @@
 window.GGH_CONFIG = {
   /* Dernière version publiée sur https://github.com/Matsashi/UniversalGamingTracker/releases
      (sans le « v »). Sert à construire les liens directs vers les fichiers. */
-  version: "1.0.0.10",
+  version: "1.0.1.0",
 
   /* Préfixe des fichiers de la release ci-dessus : "UGT" jusqu'à 1.0.0.10, "GGH" à partir de la release de
      transition (la première publiée sous le nom GGH). Il change aussi les suffixes des archives :
        UGT → UGT-<v>-portable.zip, UGT-<v>-linux-x64.tar.gz, exécutable UGT.exe, commande ugt ;
        GGH → GGH-<v>-portable-win-x64.zip, GGH-<v>-linux-x64.tgz, exécutable GGH.exe, commande ggh.
      À passer à "GGH" en même temps que la version de la release de transition. */
-  filePrefix: "UGT",
+  filePrefix: "GGH",
 
   /* Dépôt PUBLIC des releases (le dépôt de code est privé et ne doit jamais être lié). */
   repo: "Matsashi/UniversalGamingTracker",
