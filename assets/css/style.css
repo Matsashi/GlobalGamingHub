@@ -282,3 +282,7 @@ tbody th { font-weight: 600; }
 .notfound { text-align: center; padding: 6rem 0; }
 .notfound img { margin: 0 auto 1.5rem; width: 120px; }
 .notfound .hero-actions { justify-content: center; }
+
+/* Pied de page : marque discrète (ne suit pas la taille variable de l'en-tête) */
+.site-footer .brand img { width: 28px; transition: none; }
+.site-footer .brand span { font-size: 1rem; transition: none; }
