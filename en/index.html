@@ -29,6 +29,7 @@
   <script src="../config.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/carousel.js" defer></script>
+  <script src="../assets/js/lightbox.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -68,28 +69,25 @@
         <p class="hero-meta" data-mac-note hidden>macOS is not supported yet: please pick another platform below.</p>
         <span data-ios-help="#ios" hidden></span>
       </div>
-      <div class="hero-shot carousel" role="group" aria-roledescription="carousel" aria-label="App preview" data-carousel data-label-slide="of" data-label-pause="Pause automatic scrolling" data-label-play="Resume automatic scrolling" data-label-goto="Show image">
+      <div class="hero-shot carousel" role="group" aria-roledescription="carousel" aria-label="App preview" data-carousel data-autoplay data-label-slide="of" data-label-goto="Show image">
         <div class="carousel-viewport" data-carousel-viewport tabindex="0" aria-label="GGH screenshots">
           <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
-            <img src="../assets/img/screenshots/accueil.jpg" width="1600" height="988" alt="GGH home screen (French interface): last game played, personal stats, latest achievements and games close to 100%.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/accueil.jpg" width="1600" height="988" alt="GGH home screen (French interface): last game played, personal stats, latest achievements and games close to 100%."></button>
           </figure>
           <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
-            <img src="../assets/img/screenshots/bibliotheque.jpg" width="1600" height="988" loading="lazy" alt="Library: favorites and all games as covers, with playtime and achievement progress.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/bibliotheque.jpg" width="1600" height="988" loading="lazy" alt="Library: favorites and all games as covers, with playtime and achievement progress."></button>
           </figure>
           <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
-            <img src="../assets/img/screenshots/fiche-jeu.jpg" width="1600" height="988" loading="lazy" alt="Game page: banner, playtime, unlocked achievements and next achievements to aim for.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/fiche-jeu.jpg" width="1600" height="988" loading="lazy" alt="Game page: banner, playtime, unlocked achievements and next achievements to aim for."></button>
           </figure>
           <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
-            <img src="../assets/img/screenshots/statistiques.jpg" width="1600" height="988" loading="lazy" alt="Statistics: records, achievements per year, most played games, time per platform.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/statistiques.jpg" width="1600" height="988" loading="lazy" alt="Statistics: records, achievements per year, most played games, time per platform."></button>
           </figure>
         </div>
         <div class="carousel-controls">
           <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
           <div class="carousel-dots" data-carousel-dots></div>
-          <div class="carousel-end">
-            <button type="button" class="carousel-btn" data-carousel-toggle aria-label="Pause automatic scrolling" hidden><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" hidden><path d="M8 5l11 7-11 7z"/></svg></button>
-            <button type="button" class="carousel-btn" data-carousel-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
       </div>
@@ -99,74 +97,118 @@
   <section class="section" id="features" aria-labelledby="title-features">
     <div class="container">
       <h2 id="title-features">Your whole gaming journey, in one place</h2>
-      <div class="features">
-        <div class="feature">
-          <div><h3>Automatic session tracking</h3><p>GGH detects the game you launch, opens a session, counts your playtime and closes it when you stop, with no action on your part. It keeps working from the system tray.</p></div>
+      <div class="carousel features-carousel" role="group" aria-roledescription="carousel" aria-label="GGH features" data-carousel data-tabs data-label-slide="of" data-label-goto="Show feature">
+        <div class="carousel-viewport" data-carousel-viewport tabindex="0" aria-label="GGH features, one per slide">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 12" data-tab="Automatic session tracking">
+          <div>
+            <h3>Automatic session tracking</h3>
+            <p>GGH detects the game you launch, opens a session, counts your playtime and closes it when you stop, with no action on your part. It keeps working from the system tray.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/suivi-automatique.jpg" width="1330" height="500" loading="lazy" alt="GGH home (French interface): last game played with its playtime, date of the last session and achievement progress.">
-            <img src="../assets/img/screenshots/historique-sessions.jpg" width="1290" height="350" loading="lazy" alt="Sessions tab of a game page (French interface): button to log a game played elsewhere and the list of tracked sessions with date, platform and duration.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/suivi-automatique.jpg" width="1330" height="500" alt="GGH home (French interface): last game played with its playtime, date of the last session and achievement progress."></button>
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/historique-sessions.jpg" width="1290" height="350" alt="Sessions tab of a game page (French interface): button to log a game played elsewhere and the list of tracked sessions with date, platform and duration."></button>
           </figure>
         </div>
-        <div class="feature">
-          <div><h3>Unified library</h3><p>A game owned on several platforms becomes a single entry with its editions. Covers, banners, imported playtime, notes, status and a backlog.</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 12" data-tab="Unified library">
+          <div>
+            <h3>Unified library</h3>
+            <p>A game owned on several platforms becomes a single entry with its editions. Covers, banners, imported playtime, notes, status and a backlog.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/bibliotheque-editions.jpg" width="1290" height="350" loading="lazy" alt="Editions tab of a game page (French interface): the Steam edition with its achievements and playtime, and the option to attach the same game from another platform.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/bibliotheque-editions.jpg" width="1290" height="350" loading="lazy" alt="Editions tab of a game page (French interface): the Steam edition with its achievements and playtime, and the option to attach the same game from another platform."></button>
           </figure>
         </div>
-        <div class="feature">
-          <div><h3>Achievements and trophies</h3><p>Catalog, unlocks and rarity from every platform, live notifications while playing, and pinned achievements in an in-game overlay.</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 12" data-tab="Achievements and trophies">
+          <div>
+            <h3>Achievements and trophies</h3>
+            <p>Catalog, unlocks and rarity from every platform, live notifications while playing, and pinned achievements in an in-game overlay.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/succes-trophees.jpg" width="1300" height="520" loading="lazy" alt="Achievements page (French interface): key figures (unlocked, rare, ultra-rare) and latest achievements with their rarity and unlock date.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/succes-trophees.jpg" width="1300" height="520" loading="lazy" alt="Achievements page (French interface): key figures (unlocked, rare, ultra-rare) and latest achievements with their rarity and unlock date."></button>
           </figure>
         </div>
-        <div class="feature">
-          <div><h3>GGH achievements</h3><p>Cross-platform tiered achievements computed from your whole history: playtime, completed games, rarity, streaks… Can be turned off.</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 12" data-tab="GGH achievements">
+          <div>
+            <h3>GGH achievements</h3>
+            <p>Cross-platform tiered achievements computed from your whole history: playtime, completed games, rarity, streaks… Can be turned off.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/succes-ggh.jpg" width="1130" height="600" loading="lazy" alt="GGH achievements tab (French interface): unlocked GGH-specific achievements such as first session, five sessions or one hundred hours.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/succes-ggh.jpg" width="1130" height="600" loading="lazy" alt="GGH achievements tab (French interface): unlocked GGH-specific achievements such as first session, five sessions or one hundred hours."></button>
           </figure>
         </div>
-        <div class="feature">
-          <div><h3>Personal goals</h3><p>Your own challenges for any game: finish without dying, find everything, beat it in under five hours…</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 12" data-tab="Personal goals">
+          <div>
+            <h3>Personal goals</h3>
+            <p>Your own challenges for any game: finish without dying, find everything, beat it in under five hours…</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/objectifs.jpg" width="1270" height="770" loading="lazy" alt="Goals page (French interface): form to create a goal and a pinned goal in progress.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/objectifs.jpg" width="1270" height="770" loading="lazy" alt="Goals page (French interface): form to create a goal and a pinned goal in progress."></button>
           </figure>
         </div>
-        <div class="feature">
-          <div><h3>Stats and history</h3><p>Dashboard, customizable statistics, session history, manually logged sessions for off-PC play, a “Mobile” platform.</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 12" data-tab="Stats and history">
+          <div>
+            <h3>Stats and history</h3>
+            <p>Dashboard, customizable statistics, session history, manually logged sessions for off-PC play, a “Mobile” platform.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/statistiques-graphiques.jpg" width="1300" height="560" loading="lazy" alt="Statistics page (French interface): records, achievements unlocked per year and tracked time per month.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/statistiques-graphiques.jpg" width="1300" height="560" loading="lazy" alt="Statistics page (French interface): records, achievements unlocked per year and tracked time per month."></button>
           </figure>
         </div>
-        <div class="feature">
-          <div><h3>Sharing</h3><p>Share an achievement as an image: direct posting to the Discord channels you choose, or to X, Bluesky, Facebook, Instagram, Threads and Reddit.</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 12" data-tab="Sharing">
+          <div>
+            <h3>Sharing</h3>
+            <p>Share an achievement as an image: direct posting to the Discord channels you choose, or to X, Bluesky, Facebook, Instagram, Threads and Reddit.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/partage-succes.jpg" width="1400" height="850" loading="lazy" alt="Share an achievement window (French interface): preview of the generated image, post text and buttons for Facebook, Instagram, X, Reddit, Threads, Discord and Bluesky.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/partage-succes.jpg" width="1400" height="850" loading="lazy" alt="Share an achievement window (French interface): preview of the generated image, post text and buttons for Facebook, Instagram, X, Reddit, Threads, Discord and Bluesky."></button>
           </figure>
         </div>
-        <div class="feature">
-          <div><h3>Backups and exports</h3><p>Automatic database backups, restore, full JSON export, sessions and achievements as CSV.</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 12" data-tab="Backups and exports">
+          <div>
+            <h3>Backups and exports</h3>
+            <p>Automatic database backups, restore, full JSON export, sessions and achievements as CSV.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/sauvegardes-exports.jpg" width="1260" height="816" loading="lazy" alt="Settings, Data (French interface): automatic and manual backup, restoring a backup, then full JSON export and CSV export.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/sauvegardes-exports.jpg" width="1260" height="816" loading="lazy" alt="Settings, Data (French interface): automatic and manual backup, restoring a backup, then full JSON export and CSV export."></button>
           </figure>
         </div>
-        <div class="feature feature-text">
-          <div><h3>Mobile app</h3><p>Android and iOS: browse your library, start a timer, log a session, manage your goals. End-to-end encrypted sync with your PC.</p></div>
+        <div class="feature carousel-slide feature-text" role="group" aria-roledescription="slide" aria-label="9 of 12" data-tab="Mobile app">
+          <div>
+            <h3>Mobile app</h3>
+            <p>Android and iOS: browse your library, start a timer, log a session, manage your goals. End-to-end encrypted sync with your PC.</p>
+          </div>
         </div>
-        <div class="feature feature-text">
-          <div><h3>Plugins</h3><p>Add a connector (launcher, emulator, service) by dropping its DLL into the plugins folder.</p></div>
+        <div class="feature carousel-slide feature-text" role="group" aria-roledescription="slide" aria-label="10 of 12" data-tab="Plugins">
+          <div>
+            <h3>Plugins</h3>
+            <p>Add a connector (launcher, emulator, service) by dropping its DLL into the plugins folder.</p>
+          </div>
         </div>
-        <div class="feature">
-          <div><h3>9 languages</h3><p>French, English, Spanish, German, Italian, Brazilian Portuguese, Russian, Simplified Chinese and Japanese.</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="11 of 12" data-tab="9 languages">
+          <div>
+            <h3>9 languages</h3>
+            <p>French, English, Spanish, German, Italian, Brazilian Portuguese, Russian, Simplified Chinese and Japanese.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/langues.jpg" width="1240" height="530" loading="lazy" alt="Settings, Language (French interface): drop-down list of the nine interface languages.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/langues.jpg" width="1240" height="530" loading="lazy" alt="Settings, Language (French interface): drop-down list of the nine interface languages."></button>
           </figure>
         </div>
-        <div class="feature">
-          <div><h3>Your data stays yours</h3><p>No GGH account: everything is stored locally. Keys for linked accounts are encrypted on your PC and only sent to the service they belong to.</p></div>
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="12 of 12" data-tab="Your data stays yours">
+          <div>
+            <h3>Your data stays yours</h3>
+            <p>No GGH account: everything is stored locally. Keys for linked accounts are encrypted on your PC and only sent to the service they belong to.</p>
+          </div>
           <figure class="feature-media">
-            <img src="../assets/img/screenshots/comptes-lies.jpg" width="1260" height="530" loading="lazy" alt="Settings, Linked accounts (French interface): Steam and PlayStation linked with tracking on and last sync, Xbox and RetroAchievements ready to be linked.">
+            <button type="button" class="zoom" data-zoom><img src="../assets/img/screenshots/comptes-lies.jpg" width="1260" height="530" loading="lazy" alt="Settings, Linked accounts (French interface): Steam and PlayStation linked with tracking on and last sync, Xbox and RetroAchievements ready to be linked."></button>
           </figure>
         </div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="carousel-dots carousel-tabs" data-carousel-dots></div>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="Next feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
       </div>
     </div>
   </section>

@@ -156,19 +156,19 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
 tbody th { font-weight: 600; }
 
 
-/* Fonctionnalités : une rangée par fonctionnalité, texte et capture recadrée, séparées par un filet -- */
-.features { display: block; }
-.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); align-items: center; border-top: 1px solid var(--border); padding-block: clamp(1.5rem, 3vw, 2.2rem); }
-.feature:last-child { border-bottom: 1px solid var(--border); }
-.feature h3 { font-size: 1.2rem; }
+/* Fonctionnalités : un carrousel, une diapositive par fonctionnalité (texte à gauche, capture à droite) -- */
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: 0.5rem; }
+.feature h3 { font-size: 1.3rem; }
 .feature p { margin: 0; color: var(--muted); }
 .feature-media { margin: 0; display: grid; gap: 1rem; }
 .feature-media img { border-radius: 4px; width: 100%; }
-.feature:nth-child(even) .feature-media { order: -1; }
 .feature-text { grid-template-columns: minmax(0, 40rem); }
+.carousel-tabs { flex-wrap: wrap; gap: 0.2rem 0.4rem; }
+.carousel-tab { padding: 0.3rem 0.65rem; background: none; border: 1px solid transparent; border-radius: 6px; font: inherit; font-size: 0.88rem; color: var(--muted); cursor: pointer; }
+.carousel-tab:hover { color: var(--text); background: var(--surface); }
+.carousel-tab[aria-current="true"] { color: var(--text); background: var(--surface-2); border-color: var(--border); }
 @media (max-width: 860px) {
   .feature { grid-template-columns: 1fr; }
-  .feature:nth-child(even) .feature-media { order: 0; }
 }
 
 /* Logos des plateformes : monochromes, sans texte (nom en alt/title) --------------------------------- */
@@ -180,32 +180,44 @@ tbody th { font-weight: 600; }
 .logos img:hover { opacity: 1; }
 .logos .logo-name { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
 
-/* Carrousel (accueil) : défilement natif, boutons, points, pause --------------------------------- */
+/* Carrousels : défilement natif, boutons, points ; images cliquables (visionneuse) ---------------- */
 .carousel-viewport { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 4px; }
 .carousel-viewport::-webkit-scrollbar { display: none; }
-.carousel-slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; list-style: none; }
+.carousel-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; margin: 0; list-style: none; }
 .carousel-slide img { width: 100%; }
 .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.7rem; }
-.carousel-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; }
+.carousel-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; padding: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; }
 .carousel-btn:hover { border-color: var(--accent); }
 .carousel-btn svg { width: 18px; height: 18px; }
-.carousel-btn[hidden], .carousel-btn svg[hidden] { display: none; }
+.carousel-btn[hidden] { display: none; }
 .carousel-dots { display: flex; align-items: center; gap: 0.1rem; flex: 1; justify-content: center; }
 .carousel-dot { width: 24px; height: 24px; padding: 0; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .carousel-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
 .carousel-dot[aria-current="true"]::before { background: var(--accent); }
 .carousel-dot:hover::before { background: var(--muted); }
-.carousel-end { display: flex; gap: 0.4rem; }
+.zoom { display: block; width: 100%; padding: 0; margin: 0; background: none; border: 0; border-radius: 4px; font: inherit; color: inherit; cursor: zoom-in; }
 
-/* Captures de l'application mobile : côte à côte, même hauteur, défilement horizontal si étroit ---- */
-.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; }
-.phones figure { margin: 0; }
-.phones img { width: 100%; height: auto; border-radius: 10px; }
-.phones figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
-@media (max-width: 760px) {
-  .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding-bottom: 0.5rem; }
-  .phones figure { flex: 0 0 62%; scroll-snap-align: start; }
-}
+/* Visionneuse (dialog natif) */
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 3.5rem 4rem 4rem; border: 0; background: rgba(8, 8, 10, 0.94); color: var(--text); overflow: hidden; }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.lightbox-caption { position: absolute; left: 4rem; right: 4rem; bottom: 1rem; margin: 0; text-align: center; font-size: 0.85rem; color: var(--muted); }
+.lightbox-close, .lightbox-prev, .lightbox-next { position: absolute; }
+.lightbox-close { top: 0.9rem; right: 0.9rem; }
+.lightbox-prev, .lightbox-next { top: 50%; transform: translateY(-50%); }
+.lightbox-prev { left: 0.9rem; }
+.lightbox-next { right: 0.9rem; }
+@media (max-width: 600px) { .lightbox { padding: 3.5rem 0.5rem 4.5rem; } .lightbox-caption { left: 0.5rem; right: 0.5rem; } .lightbox-prev, .lightbox-next { top: auto; bottom: 0.9rem; transform: none; } }
+
+/* Application mobile : paragraphe à gauche, carrousel des captures à droite, puis bloc de synchronisation */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+.phone-carousel { max-width: 22rem; width: 100%; justify-self: center; }
+.phone-carousel .carousel-slide img { width: auto; max-width: 100%; max-height: 30rem; margin-inline: auto; border-radius: 10px; }
+.phone-carousel .zoom { width: auto; margin-inline: auto; }
+.phone-carousel figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
+.mobile-sync { margin-top: clamp(2rem, 5vw, 3rem); padding-top: 1.5rem; border-top: 1px solid var(--border); max-width: 50rem; }
+.mobile-sync p { color: var(--muted); }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 
 /* Téléchargements : colonnes de texte sous filet ------------------------------------------------ */
 .dl-grid { display: grid; gap: 2rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

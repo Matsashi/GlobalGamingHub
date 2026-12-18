@@ -29,6 +29,7 @@
   <script src="config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/carousel.js" defer></script>
+  <script src="assets/js/lightbox.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -68,28 +69,25 @@
         <p class="hero-meta" data-mac-note hidden>macOS n'est pas pris en charge pour le moment : choisissez une autre plateforme ci-dessous.</p>
         <span data-ios-help="telechargement.html#ios" hidden></span>
       </div>
-      <div class="hero-shot carousel" role="group" aria-roledescription="carousel" aria-label="Aperçu de l'application" data-carousel data-label-slide="sur" data-label-pause="Mettre le défilement en pause" data-label-play="Reprendre le défilement" data-label-goto="Afficher l'image">
+      <div class="hero-shot carousel" role="group" aria-roledescription="carousel" aria-label="Aperçu de l'application" data-carousel data-autoplay data-label-slide="sur" data-label-goto="Afficher l'image">
         <div class="carousel-viewport" data-carousel-viewport tabindex="0" aria-label="Captures d'écran de GGH">
           <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 sur 4">
-            <img src="assets/img/screenshots/accueil.jpg" width="1600" height="988" alt="Écran d'accueil de GGH : dernière partie jouée, statistiques personnelles, derniers succès débloqués et jeux presque terminés à 100 %.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/accueil.jpg" width="1600" height="988" alt="Écran d'accueil de GGH : dernière partie jouée, statistiques personnelles, derniers succès débloqués et jeux presque terminés à 100 %."></button>
           </figure>
           <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 sur 4">
-            <img src="assets/img/screenshots/bibliotheque.jpg" width="1600" height="988" loading="lazy" alt="Bibliothèque : favoris et tous les jeux en jaquettes, avec temps de jeu et progression des succès.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/bibliotheque.jpg" width="1600" height="988" loading="lazy" alt="Bibliothèque : favoris et tous les jeux en jaquettes, avec temps de jeu et progression des succès."></button>
           </figure>
           <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 sur 4">
-            <img src="assets/img/screenshots/fiche-jeu.jpg" width="1600" height="988" loading="lazy" alt="Fiche d'un jeu : bannière, temps de jeu, succès débloqués et prochains succès à viser.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/fiche-jeu.jpg" width="1600" height="988" loading="lazy" alt="Fiche d'un jeu : bannière, temps de jeu, succès débloqués et prochains succès à viser."></button>
           </figure>
           <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 sur 4">
-            <img src="assets/img/screenshots/statistiques.jpg" width="1600" height="988" loading="lazy" alt="Statistiques : records, succès par année, jeux les plus joués, temps par plateforme.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/statistiques.jpg" width="1600" height="988" loading="lazy" alt="Statistiques : records, succès par année, jeux les plus joués, temps par plateforme."></button>
           </figure>
         </div>
         <div class="carousel-controls">
           <button type="button" class="carousel-btn" data-carousel-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
           <div class="carousel-dots" data-carousel-dots></div>
-          <div class="carousel-end">
-            <button type="button" class="carousel-btn" data-carousel-toggle aria-label="Mettre le défilement en pause" hidden><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" hidden><path d="M8 5l11 7-11 7z"/></svg></button>
-            <button type="button" class="carousel-btn" data-carousel-next aria-label="Image suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="Image suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
       </div>
@@ -100,110 +98,118 @@
     <div class="container">
       <h2 id="titre-fonctionnalites">Tout votre parcours de joueur, au même endroit</h2>
       <p class="section-intro">GGH travaille en arrière-plan : il repère vos parties, importe vos bibliothèques et vos succès, puis vous donne une vue d'ensemble que les launchers ne proposent pas séparément.</p>
-      <div class="features">
-        <div class="feature">
+      <div class="carousel features-carousel" role="group" aria-roledescription="carousel" aria-label="Fonctionnalités de GGH" data-carousel data-tabs data-label-slide="sur" data-label-goto="Afficher la fonctionnalité">
+        <div class="carousel-viewport" data-carousel-viewport tabindex="0" aria-label="Fonctionnalités de GGH, une par diapositive">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="1 sur 12" data-tab="Suivi automatique des parties">
           <div>
             <h3>Suivi automatique des parties</h3>
             <p>GGH repère le jeu lancé, ouvre une session, compte le temps de jeu et la ferme à la fin, sans action de votre part. Il continue de travailler depuis la zone de notification.</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/suivi-automatique.jpg" width="1330" height="500" loading="lazy" alt="Accueil de GGH : dernière partie jouée avec son temps de jeu, la date de la dernière session et la progression des succès.">
-            <img src="assets/img/screenshots/historique-sessions.jpg" width="1290" height="350" loading="lazy" alt="Onglet Sessions d'une fiche de jeu : bouton pour noter une partie jouée ailleurs et liste des sessions suivies avec date, plateforme et durée.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/suivi-automatique.jpg" width="1330" height="500" alt="Accueil de GGH : dernière partie jouée avec son temps de jeu, la date de la dernière session et la progression des succès."></button>
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/historique-sessions.jpg" width="1290" height="350" alt="Onglet Sessions d'une fiche de jeu : bouton pour noter une partie jouée ailleurs et liste des sessions suivies avec date, plateforme et durée."></button>
           </figure>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="2 sur 12" data-tab="Bibliothèque unifiée">
           <div>
             <h3>Bibliothèque unifiée</h3>
             <p>Un jeu possédé sur plusieurs plateformes forme une seule fiche avec ses éditions. Jaquettes, bannières, temps de jeu importé, notes, statut et liste des prochains jeux.</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/bibliotheque-editions.jpg" width="1290" height="350" loading="lazy" alt="Onglet Éditions d'une fiche de jeu : l'édition Steam avec ses succès et son temps de jeu, et la possibilité de rattacher le même jeu d'une autre plateforme.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/bibliotheque-editions.jpg" width="1290" height="350" loading="lazy" alt="Onglet Éditions d'une fiche de jeu : l'édition Steam avec ses succès et son temps de jeu, et la possibilité de rattacher le même jeu d'une autre plateforme."></button>
           </figure>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="3 sur 12" data-tab="Succès et trophées">
           <div>
             <h3>Succès et trophées</h3>
             <p>Catalogue, déblocages et rareté de chaque plateforme, notification en direct pendant la partie, succès épinglables dans un encart affiché par-dessus le jeu.</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/succes-trophees.jpg" width="1300" height="520" loading="lazy" alt="Page Succès : chiffres clés (débloqués, rares, ultra-rares) et derniers succès avec leur rareté et leur date de déblocage.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/succes-trophees.jpg" width="1300" height="520" loading="lazy" alt="Page Succès : chiffres clés (débloqués, rares, ultra-rares) et derniers succès avec leur rareté et leur date de déblocage."></button>
           </figure>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="4 sur 12" data-tab="Succès GGH">
           <div>
             <h3>Succès GGH</h3>
             <p>Des succès transversaux à paliers, calculés à partir de tout votre historique : temps de jeu, jeux terminés, raretés, séries de jours… Désactivables.</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/succes-ggh.jpg" width="1130" height="600" loading="lazy" alt="Onglet Succès GGH : succès propres à GGH débloqués, comme Premier pas, Échauffement ou Cent heures.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/succes-ggh.jpg" width="1130" height="600" loading="lazy" alt="Onglet Succès GGH : succès propres à GGH débloqués, comme Premier pas, Échauffement ou Cent heures."></button>
           </figure>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="5 sur 12" data-tab="Objectifs personnels">
           <div>
             <h3>Objectifs personnels</h3>
             <p>Vos propres défis pour n'importe quel jeu : terminer sans mourir, tout trouver, finir en moins de cinq heures…</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/objectifs.jpg" width="1270" height="770" loading="lazy" alt="Page Objectifs : formulaire pour créer un objectif et objectif en cours épinglé.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/objectifs.jpg" width="1270" height="770" loading="lazy" alt="Page Objectifs : formulaire pour créer un objectif et objectif en cours épinglé."></button>
           </figure>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="6 sur 12" data-tab="Statistiques et historique">
           <div>
             <h3>Statistiques et historique</h3>
             <p>Tableau de bord, statistiques réorganisables, historique des sessions, sessions notées à la main pour le temps de jeu hors PC, plateforme « Mobile ».</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/statistiques-graphiques.jpg" width="1300" height="560" loading="lazy" alt="Page Statistiques : records, succès débloqués par année et temps suivi par mois.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/statistiques-graphiques.jpg" width="1300" height="560" loading="lazy" alt="Page Statistiques : records, succès débloqués par année et temps suivi par mois."></button>
           </figure>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="7 sur 12" data-tab="Partage">
           <div>
             <h3>Partage</h3>
             <p>Partagez un succès sous forme d'image : publication directe dans les salons Discord choisis, ou sur X, Bluesky, Facebook, Instagram, Threads et Reddit.</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/partage-succes.jpg" width="1400" height="850" loading="lazy" alt="Fenêtre Partager un succès : aperçu de l'image générée, texte de la publication et boutons Facebook, Instagram, X, Reddit, Threads, Discord et Bluesky.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/partage-succes.jpg" width="1400" height="850" loading="lazy" alt="Fenêtre Partager un succès : aperçu de l'image générée, texte de la publication et boutons Facebook, Instagram, X, Reddit, Threads, Discord et Bluesky."></button>
           </figure>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="8 sur 12" data-tab="Sauvegardes et exports">
           <div>
             <h3>Sauvegardes et exports</h3>
             <p>Sauvegarde automatique de la base, restauration, export complet en JSON, sessions et succès en CSV. Vos données vous appartiennent.</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/sauvegardes-exports.jpg" width="1260" height="816" loading="lazy" alt="Paramètres, Données : sauvegarde automatique et manuelle, restauration d'une sauvegarde, puis export complet en JSON et export CSV.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/sauvegardes-exports.jpg" width="1260" height="816" loading="lazy" alt="Paramètres, Données : sauvegarde automatique et manuelle, restauration d'une sauvegarde, puis export complet en JSON et export CSV."></button>
           </figure>
         </div>
-        <div class="feature feature-text">
+        <div class="feature carousel-slide feature-text" role="group" aria-roledescription="slide" aria-label="9 sur 12" data-tab="Application mobile">
           <div>
             <h3>Application mobile</h3>
             <p>Android et iOS : consultez votre bibliothèque, lancez un chronomètre, notez une session, gérez vos objectifs. Synchronisation chiffrée avec le PC. <a href="#mobile">Voir les captures</a>.</p>
           </div>
         </div>
-        <div class="feature feature-text">
+        <div class="feature carousel-slide feature-text" role="group" aria-roledescription="slide" aria-label="10 sur 12" data-tab="Plugins">
           <div>
             <h3>Plugins</h3>
             <p>Un connecteur supplémentaire (launcher, émulateur, service) s'ajoute en déposant sa DLL dans le dossier des plugins.</p>
           </div>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="11 sur 12" data-tab="9 langues">
           <div>
             <h3>9 langues</h3>
             <p>Français, anglais, espagnol, allemand, italien, portugais (Brésil), russe, chinois simplifié et japonais.</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/langues.jpg" width="1240" height="530" loading="lazy" alt="Paramètres, Langue : liste déroulante des neuf langues de l'interface (automatique, français, English, Español, Deutsch, Italiano, Português, Русский, chinois simplifié et japonais).">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/langues.jpg" width="1240" height="530" loading="lazy" alt="Paramètres, Langue : liste déroulante des neuf langues de l'interface (automatique, français, English, Español, Deutsch, Italiano, Português, Русский, chinois simplifié et japonais)."></button>
           </figure>
         </div>
-        <div class="feature">
+        <div class="feature carousel-slide" role="group" aria-roledescription="slide" aria-label="12 sur 12" data-tab="Vos données restent chez vous">
           <div>
             <h3>Vos données restent chez vous</h3>
             <p>Pas de compte GGH : tout est stocké localement. Les clés de vos comptes liés sont chiffrées sur le PC et ne sont envoyées qu'au service concerné.</p>
           </div>
           <figure class="feature-media">
-            <img src="assets/img/screenshots/comptes-lies.jpg" width="1260" height="530" loading="lazy" alt="Paramètres, Comptes liés : Steam et PlayStation liés avec suivi actif et dernière synchronisation, Xbox et RetroAchievements prêts à être liés.">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/comptes-lies.jpg" width="1260" height="530" loading="lazy" alt="Paramètres, Comptes liés : Steam et PlayStation liés avec suivi actif et dernière synchronisation, Xbox et RetroAchievements prêts à être liés."></button>
           </figure>
         </div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-carousel-prev aria-label="Fonctionnalité précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="carousel-dots carousel-tabs" data-carousel-dots></div>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="Fonctionnalité suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
       </div>
     </div>
   </section>
@@ -237,7 +243,7 @@
   </section>
 
   <section class="section" id="mobile" aria-labelledby="titre-mobile">
-    <div class="container grid grid-2">
+    <div class="container split">
       <div>
         <h2 id="titre-mobile">Votre bibliothèque dans la poche</h2>
         <p>L'application GGH pour Android et iOS se synchronise avec le PC :</p>
@@ -248,17 +254,37 @@
           <li>usage sur tablette, en portrait comme en paysage.</li>
         </ul>
       </div>
-      <div>
-        <h2>Synchronisation chiffrée</h2>
-        <p>L'appairage se fait par un QR code affiché sur le PC, confirmé par un code à 6 chiffres. Le PC et le téléphone échangent par un relais en ligne qui ne voit que des données <strong>chiffrées (AES-256)</strong> : la clé ne circule que par le QR code. Aucun identifiant de compte n'est jamais envoyé au téléphone.</p>
-        <p><a href="confidentialite.html#relais-sync">En savoir plus sur le relais de synchronisation</a></p>
+      <div class="carousel phone-carousel" role="group" aria-roledescription="carousel" aria-label="Captures de l'application mobile" data-carousel data-label-slide="sur" data-label-goto="Afficher la capture">
+        <div class="carousel-viewport" data-carousel-viewport tabindex="0" aria-label="Captures de l'application mobile">
+          <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 sur 4">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/mobile-bibliotheque.jpg" width="540" height="1169" loading="lazy" alt="Application mobile, écran Bibliothèque : recherche, filtres et jaquettes des jeux avec leur statut et leur temps de jeu."></button>
+            <figcaption>Bibliothèque</figcaption>
+          </figure>
+          <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 sur 4">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/mobile-sessions.jpg" width="540" height="1169" loading="lazy" alt="Application mobile, écran Sessions : boutons pour démarrer ou noter une session et liste des dernières parties."></button>
+            <figcaption>Sessions</figcaption>
+          </figure>
+          <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 sur 4">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/mobile-objectifs.jpg" width="540" height="1169" loading="lazy" alt="Application mobile, écran Objectifs : bouton nouvel objectif et objectif en cours épinglé."></button>
+            <figcaption>Objectifs</figcaption>
+          </figure>
+          <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 sur 4">
+            <button type="button" class="zoom" data-zoom><img src="assets/img/screenshots/mobile-statistiques.jpg" width="540" height="1169" loading="lazy" alt="Application mobile, écran Statistiques : nombre de jeux, temps de jeu, succès et répartition des jeux par statut."></button>
+            <figcaption>Statistiques</figcaption>
+          </figure>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-carousel-prev aria-label="Capture précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="carousel-dots" data-carousel-dots></div>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="Capture suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
       </div>
     </div>
-    <div class="container phones" role="group" aria-label="Captures de l'application mobile">
-      <figure><img src="assets/img/screenshots/mobile-bibliotheque.jpg" width="540" height="1169" loading="lazy" alt="Application mobile, écran Bibliothèque : recherche, filtres et jaquettes des jeux avec leur statut et leur temps de jeu."><figcaption>Bibliothèque</figcaption></figure>
-      <figure><img src="assets/img/screenshots/mobile-sessions.jpg" width="540" height="1169" loading="lazy" alt="Application mobile, écran Sessions : boutons pour démarrer ou noter une session et liste des dernières parties."><figcaption>Sessions</figcaption></figure>
-      <figure><img src="assets/img/screenshots/mobile-objectifs.jpg" width="540" height="1169" loading="lazy" alt="Application mobile, écran Objectifs : bouton nouvel objectif et objectif en cours épinglé."><figcaption>Objectifs</figcaption></figure>
-      <figure><img src="assets/img/screenshots/mobile-statistiques.jpg" width="540" height="1169" loading="lazy" alt="Application mobile, écran Statistiques : nombre de jeux, temps de jeu, succès et répartition des jeux par statut."><figcaption>Statistiques</figcaption></figure>
+    <div class="container mobile-sync">
+      <h2>Synchronisation chiffrée</h2>
+        <p>L'appairage se fait par un QR code affiché sur le PC, confirmé par un code à 6 chiffres. Le PC et le téléphone échangent par un relais en ligne qui ne voit que des données <strong>chiffrées (AES-256)</strong> : la clé ne circule que par le QR code. Aucun identifiant de compte n'est jamais envoyé au téléphone.</p>
+        <p><a href="confidentialite.html#relais-sync">En savoir plus sur le relais de synchronisation</a></p>
     </div>
   </section>
 
