@@ -118,6 +118,18 @@
     btn.addEventListener("click", function () { window.location.href = btn.getAttribute("data-lang-url"); });
   });
 
+  /* 4b. En-tête : grand en haut de page, rétréci dès que l'on défile ---------------------------- */
+  var scrollTicking = false;
+  function updateHeaderState() {
+    scrollTicking = false;
+    document.documentElement.classList.toggle("is-scrolled", (window.scrollY || document.documentElement.scrollTop) > 10);
+  }
+  window.addEventListener("scroll", function () {
+    if (!scrollTicking) { scrollTicking = true; window.requestAnimationFrame(updateHeaderState); }
+  }, { passive: true });
+  window.addEventListener("pageshow", updateHeaderState);
+  updateHeaderState();
+
   /* 5. Année du pied de page -------------------------------------------------------------------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
