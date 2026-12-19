@@ -50,7 +50,7 @@
 <section class="page-head">
   <div class="container">
     <h1>Politique de confidentialité</h1>
-    <p>Ce que deviennent vos données sur ce site et dans l'application Global Gaming Hub (GGH), conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés. Dernière mise à jour : <span data-cfg="legalUpdated">18 décembre 2026</span>.</p>
+    <p>Ce que deviennent vos données sur ce site et dans l'application Global Gaming Hub (GGH), conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés. Dernière mise à jour : <span data-cfg="legalUpdated">19 décembre 2026</span>.</p>
   </div>
 </section>
 
@@ -103,7 +103,7 @@
   <p>L'éditeur <strong>n'a aucun accès</strong> à ces données : il n'existe ni télémétrie, ni rapport d'erreur automatique, ni statistique d'utilisation. Vous les contrôlez entièrement depuis <em>Paramètres › Données</em> : sauvegarde, restauration, export complet (JSON, CSV) et suppression de toutes les données du PC. À la désinstallation, elles sont conservées sauf si vous choisissez de les supprimer (Linux : <code>sh uninstall.sh --purge</code>).</p>
 
   <h2 id="relais">4. Les services en ligne opérés par l'éditeur</h2>
-  <p>Deux petits services (« relais ») sont exploités par l'éditeur sur Cloudflare Workers. Cloudflare, Inc. agit comme sous-traitant d'hébergement ; comme tout fournisseur d'infrastructure, il traite l'adresse IP des appareils qui s'y connectent. Ces relais ne sont utilisés que si vous activez les fonctions correspondantes.</p>
+  <p>Trois petits services (« relais ») sont exploités par l'éditeur sur Cloudflare Workers. Cloudflare, Inc. agit comme sous-traitant d'hébergement ; comme tout fournisseur d'infrastructure, il traite l'adresse IP des appareils qui s'y connectent. Les relais de synchronisation et PlayStation ne sont utilisés que si vous activez les fonctions correspondantes ; le relais IGDB sert à la recherche des jaquettes manquantes, sauf si vous configurez votre propre application Twitch.</p>
 
   <h3 id="relais-sync">4.1 Relais de synchronisation mobile</h3>
   <p><strong>Quand :</strong> uniquement si vous associez un téléphone ou une tablette au PC (<em>Paramètres › Appareils mobiles</em>).</p>
@@ -126,6 +126,12 @@
   <p><strong>Ce que le relais conserve :</strong> rien de ce qui vous concerne. Votre pseudo et vos trophées ne sont pas stockés. Votre adresse IP est seulement utilisée, en mémoire et de façon temporaire, pour limiter le nombre de requêtes par minute.</p>
   <p><strong>Base légale :</strong> intérêt légitime de l'éditeur à fournir la fonction que vous avez demandée (article 6.1.f du RGPD). Seules les informations que vous avez rendues visibles par « Tout le monde » sur votre profil PlayStation sont lisibles. Sony traite ces requêtes selon sa propre politique de confidentialité.</p>
 
+  <h3 id="relais-igdb">4.3 Relais IGDB (jaquettes manquantes)</h3>
+  <p><strong>Quand :</strong> lorsqu'un jeu de votre bibliothèque n'a ni jaquette fournie par sa plateforme ni jaquette trouvée sur le magasin Steam (au lancement de GGH, sur demande dans <em>Paramètres › Comptes liés › Services</em>, ou à l'ouverture de la fiche d'un jeu sans jaquette pour proposer un nom voisin). Pas si vous avez configuré votre propre application Twitch : GGH interroge alors IGDB directement (voir <a href="#tiers">5</a>).</p>
+  <p><strong>Fonctionnement :</strong> IGDB, la base de jeux de Twitch, exige une application Twitch. Plutôt que de demander à chaque joueur d'en créer une, GGH envoie au relais le <strong>seul titre du jeu</strong> recherché ; le relais interroge IGDB avec l'application Twitch de l'éditeur, dont les clés restent chez Cloudflare, et renvoie la liste des jeux correspondants (noms, date de sortie, identifiants d'images). Aucun identifiant de compte ni aucune autre donnée de votre bibliothèque n'est transmis.</p>
+  <p><strong>Ce que le relais conserve :</strong> les résultats de recherche, associés au titre recherché (en minuscules), sans aucun lien avec vous ni avec votre adresse IP, pendant 30 jours (7 jours quand IGDB ne connaît pas le titre), pour ne pas interroger IGDB plusieurs fois pour le même jeu. Votre adresse IP est seulement utilisée, en mémoire et de façon temporaire, pour limiter le nombre de requêtes par minute.</p>
+  <p><strong>Base légale :</strong> intérêt légitime de l'éditeur à compléter les visuels de votre bibliothèque (article 6.1.f du RGPD). Twitch reçoit les titres recherchés au nom de l'éditeur, pas votre adresse IP, et les traite selon sa propre politique de confidentialité. Les images elles-mêmes sont téléchargées directement depuis le serveur d'images d'IGDB.</p>
+
   <h2 id="tiers">5. Les services tiers que vous choisissez de lier</h2>
   <p>Lorsque vous liez un service, GGH s'y connecte <strong>directement depuis votre appareil</strong>, avec vos propres identifiants ou clés, sans passer par l'éditeur. Chaque service reçoit votre adresse IP et les informations nécessaires à la requête, et les traite selon sa propre politique de confidentialité, en tant que responsable de traitement distinct. Aucun de ces services n'est activé par défaut.</p>
   <div class="table-wrap">
@@ -138,7 +144,7 @@
         <tr><th scope="row">PlayStation (Sony)</th><td>Via le relais de l'éditeur, voir <a href="#relais-psn">4.2</a></td><td>Compte PSN lié</td></tr>
         <tr><th scope="row">RetroAchievements</th><td>Votre nom d'utilisateur et votre clé API Web ; images des succès</td><td>Compte lié</td></tr>
         <tr><th scope="row">Riot Games (TFT)</th><td>Votre Riot ID, votre serveur et votre clé API Riot</td><td>Compte Riot lié</td></tr>
-        <tr><th scope="row">IGDB / Twitch</th><td>Identifiants de votre application Twitch ; noms des jeux dont la jaquette manque</td><td>Facultatif, si configuré</td></tr>
+        <tr><th scope="row">IGDB / Twitch</th><td>Par défaut, via le relais de l'éditeur, voir <a href="#relais-igdb">4.3</a>. Si vous configurez votre propre application Twitch : ses identifiants et les noms des jeux dont la jaquette manque, envoyés directement</td><td>Votre propre application : facultatif, si configurée</td></tr>
         <tr><th scope="row">Discord</th><td>Connexion à Discord pour créer un webhook dans les salons que vous choisissez ; image et texte des succès que vous décidez de partager</td><td>Salon lié et partage demandé</td></tr>
         <tr><th scope="row">X, Bluesky, Facebook, Instagram, Threads, Reddit</th><td>GGH ouvre la page de publication du réseau dans votre navigateur avec le texte proposé ; vous publiez vous-même</td><td>Partage demandé</td></tr>
         <tr><th scope="row">Fournisseur d'IA de votre choix (Anthropic, OpenAI, Mistral AI, Google Gemini ou serveur compatible)</th><td>À la fin d'une session : nom du jeu, durée, succès et statistiques Steam de la session, différences relevées dans les sauvegardes (noms et valeurs des champs modifiés, noms des fichiers). Jamais les fichiers entiers. Votre clé API.</td><td><strong>Désactivé par défaut</strong> ; seulement si vous fournissez une clé et activez l'envoi</td></tr>

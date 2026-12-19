@@ -13,7 +13,7 @@
 window.GGH_CONFIG = {
   /* Dernière version publiée sur https://github.com/Matsashi/UniversalGamingTracker/releases
      (sans le « v »). Sert à construire les liens directs vers les fichiers. */
-  version: "1.0.1.0",
+  version: "1.0.1.1",
 
   /* Préfixe des fichiers de la release ci-dessus : "UGT" jusqu'à 1.0.0.10, "GGH" à partir de la release de
      transition (la première publiée sous le nom GGH). Il change aussi les suffixes des archives :
@@ -30,7 +30,7 @@ window.GGH_CONFIG = {
   siteUrl: "https://matsashi.github.io/GlobalGamingHub/",
 
   /* Date de dernière mise à jour des pages légales. */
-  legalUpdated: "18 décembre 2026",
+  legalUpdated: "19 décembre 2026",
 
   /* Éditeur du site et du logiciel (LCEN, art. 6-III). */
   editor: {
